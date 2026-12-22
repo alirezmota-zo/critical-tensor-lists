@@ -1,0 +1,145 @@
+AllPowers	Select
+Arc	
+Articulation	Select
+ArticulationCheck	Articulation
+Asymptotic	Upper
+AttainedExcess	Operational PhysicalCover
+Attainment	Inflation
+AuditBridge	Theorem6
+Certified	AuditBridge PhysMain
+Cone	
+Count6	Count6Central Count6Tilt
+Count6Central	EndpointUpper
+Count6Tilt	EndpointUpper
+Counter	Operational
+CritAccept	CritTips
+CritActual	CritResult
+CritAnti	CritCommon
+CritBounds	CritCommon
+CritBuild	CritCross
+CritCommon	PhysMain
+CritCover	CritBounds CritBuild
+CritCross	CritSteps
+CritInvert	LDelta
+CritKernel	CritAnti CritMoment
+CritLower	LArc LPrice
+CritMoment	CritCommon
+CritPush	CritAnti
+CritResult	CritAccept CritInvert CritValid
+CritSteps	CritCommon
+CritTensor	CritActual
+CritTips	CritKernel
+CritValid	CritCover CritPush CritTips
+CrossRegimes	GeometricEntropy Optimum TensorCount
+Curve6	CrossRegimes
+Dense6	LowerGrid6
+EndpointJoint	EndpointLower EndpointUpper
+EndpointLower	EndpointPacking EndpointPhase
+EndpointMass	Cone
+EndpointMinimum	EndpointJoint
+EndpointPacking	EndpointMass
+EndpointPadding	EndpointMinimum
+EndpointPhase	
+EndpointSlope	EndpointMinimum
+EndpointUpper	EndpointPacking EndpointPhase
+Exact6	Moving6
+Final6	Exact6 Flower6 InverseTiny6 SharpInverse6 SharpWindow6
+Flower6	TensorCount
+Gap	Weighted
+GeometricEntropy	EndpointMinimum
+Inflation	Localized
+InverseTiny6	UniformTiny6
+Invert6	Curve6 Lower6
+LArc	LScalar
+LDelta	LProbe
+LPrice	LScalar
+LProbe	CritLower
+LScalar	PhysMain
+Localized	Portal
+Lower6	LowerParam6
+LowerGrid6	LowerMass6
+LowerMass6	EndpointMinimum
+LowerParam6	Dense6 LowerTrial6
+LowerTrial6	LowerGrid6 Scalar6
+Mesh	Packet Words
+Moving6	Invert6 U6Sharp
+Operational	ArticulationCheck Attainment
+OperationalInverse	Theorem6
+Optimum	Operational
+Packet	Weighted
+PhysArc	PhysPrice
+PhysBound	PhysControl
+PhysBudgets	PhysInverse
+PhysControl	PhysCoverStep PhysOptimal
+PhysCover	PhysCoverMesh
+PhysCoverCost	PhysCoverStep
+PhysCoverGrid	WideDefs
+PhysCoverMesh	PhysCoverCost
+PhysCoverStep	PhysCoverGrid PhysNet
+PhysDefs	WideMain
+PhysDense	PhysMass
+PhysDual	PhysNet
+PhysInverse	PhysPrice
+PhysLimit	PhysArc PhysCover PhysInverse PhysScalar PhysUpper
+PhysMain	PhysBudgets PhysOperational
+PhysMass	PhysDefs
+PhysNet	PhysDefs
+PhysOperational	PhysLimit
+PhysOptimal	PhysDual PhysPrice
+PhysPrice	PhysDense
+PhysScalar	PhysScalarReady
+PhysScalarCell	PhysScalarPoly
+PhysScalarGap	PhysDefs
+PhysScalarPoly	PhysScalarGap
+PhysScalarReady	PhysScalarCell
+PhysSum	PhysDual PhysTilt
+PhysTilt	WideDefs
+PhysUpper	PhysBound PhysSum
+PhysicalCover	Attainment EndpointSlope
+Portal	Asymptotic VectorCut
+R4Compare	Theorem6
+R4Inverse	R4Compare
+Rates	AttainedExcess EndpointPadding
+Retained	Theorem6
+RidgeSum6	ScalarTiny6
+Scalar6	Scalar6Square
+Scalar6Base	
+Scalar6Gap	Scalar6Base
+Scalar6Square	Scalar6Gap
+ScalarTiny6	Scalar6
+Select	Mesh
+SharpCount6	Count6
+SharpInverse6	Moving6
+SharpLocal6	SharpPrice6
+SharpPrice6	Moving6
+SharpScalar6	Scalar6
+SharpUpper6	SharpCount6 U6Sharp
+SharpWindow6	SharpLocal6 SharpScalar6 SharpUpper6
+TensorCount	Rates
+Theorem6	Final6
+TinyLower6	RidgeSum6 TinyParam6 TinyPressure6 U6Small
+TinyParam6	Lower6 ScalarTiny6
+TinyPressure6	LowerMass6 ScalarTiny6
+Transport	Select
+U6	Count6 U6Est
+U6Adaptive	U6Mesh
+U6Boxes	U6Grid
+U6Est	U6Boxes
+U6Grid	EndpointMinimum
+U6Mesh	U6
+U6Sharp	U6Adaptive
+U6Small	U6Sharp
+UniformList	AuditBridge PhysMain
+UniformTiny6	Moving6 TinyLower6
+Upper	AllPowers
+VectorCut	Gap Transport
+Weighted	Arc
+WideCover	WideDefs
+WideDefs	Theorem6
+WideInverse	WideDefs
+WideMain	AuditBridge OperationalInverse R4Inverse WideInverse WideWindow
+WideShell	WideDefs
+WideTilt	WideDefs
+WideUpper	WideCover WideShell WideTilt
+WideWindow	Retained WideUpper
+Words	Weighted

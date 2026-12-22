@@ -1,0 +1,6 @@
+Calculated 336 roots
+AXIOM Init.Core propext
+AXIOM Init.Prelude Quot.sound
+AXIOM Init.Prelude Classical.choice
+closure 46759, skipped 0
+CLOSURE REPLAY PASS 46759 entries in an initially empty kernel environment

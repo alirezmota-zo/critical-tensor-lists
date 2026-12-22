@@ -1,0 +1,1820 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{lmodern}
+\renewcommand{\encodingdefault}{TU}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{12}{10}{8}{6}
+\usepackage{amsmath,amsthm,amssymb,graphicx,xcolor,hyperref}
+\definecolor{linkblue}{RGB}{20,92,146}
+\hypersetup{colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,
+pdftitle={Critical list sizes for exact tensor conversion on trees of squares},
+pdfauthor={Ali Reza Motavalli},pdfkeywords={CAT(0), tensor restriction, covering, wire cost}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cat}{\mathrm{CAT}(0)}
+\newcommand{\sg}{\{-1,1\}}
+\newcommand{\cst}{\mathcal C}
+\title{Critical list sizes for exact tensor conversion\\on trees of squares}
+\author{Ali Reza Motavalli}
+\date{23 December 2026\\[4pt]\small Version 1.0.0}
+\newcommand{\arc}{\mathcal A}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\F}{\mathbb F}
+\begin{document}
+\maketitle
+\vspace{-5mm}
+
+
+\begin{abstract}
+How many purchases of side wires suffice to produce the two
+diagonals of each of $m$ squares? We optimize all side dimensions
+under a common price bound and add local linear images over any
+field. On a tree of squares we take the block limit first.
+For fixed wire data at endpoint slope two, the minimum list size
+at excess price $(x/m)^2$ per square satisfies
+\[
+ \log N_m=m\log4+\tfrac12\log(m/x)-\Lambda x+A x^2/m+O(1)
+                 \qquad(1\le x\le m^{3/5})
+\]
+uniformly, with explicit $\Lambda,A>0$. A related estimate holds
+on a wider range for abstract curves. The proof combines shifted
+interval tests with a rounded allocation whose stopping rule
+controls large coordinates. As the list is shortened from $4^m$,
+the centered price residual changes sign. At the calibrated integer
+budget the leading logarithms cancel, leaving the residual
+$-\tfrac14\log\log m+O(1)$.
+\end{abstract}
+
+\section{One count on two scales}
+
+Consider a square with independent channels on the four sides.
+The task is to produce two independent shared labels on its diagonals.
+One can choose several side networks and add their images under local
+linear maps. The cost is the largest price of a network in the list.
+Even on a tree of squares this imposes a joint constraint.
+For each tuple of directions, a single list entry must satisfy
+all the associated cut tests up to vanishing slack. The selected
+entry can depend on the tuple. Section~\ref{tensor} makes this statement precise.
+
+The resulting counting problem has a simple formulation.
+Let $Z>0$ and $h:[0,Z]\to\R$. A closed box
+$\prod_{i=1}^m[s_i,t_i]\subset[0,Z]^m$ is admissible at excess
+$\delta$ if
+\[
+                         \sum_i(t_i-h(s_i))\le m\delta .
+\]
+Let $N_m(\delta)$ be the fewest admissible boxes covering $[0,Z]^m$.
+A negative charge in one coordinate may pay for a positive one in
+another. When $h(s)\ge 2s$, any regular grid of mesh at most $\delta>0$
+shows finiteness. The tensor problem will give this same $N_m$.
+
+All logs are natural except for bit counts. For $c>0$ put
+\[
+ u=\log2,\quad b=\sqrt{3c},\quad \Lambda=2ub,\quad
+ H_m=m\log4+\tfrac12\log m,\quad d=x/m,\quad Y=x^2/m .
+\]
+The coefficient to be determined is that of $Y$ in the residual
+\[
+ R_m(x)=\log N_m(d^2)-H_m+\tfrac12\log x+\Lambda x.
+\]
+
+\begin{theorem}[Uniform critical count]\label{count}
+Suppose $c>0$, $0<D\le c^2/2$, and
+\begin{align}
+ h(s)&\ge 2s+cs^2+Ds^3 &&(0\le s\le Z),\label{lo}\\
+ h(s)&\le 2s+cs^2+D's^3 &&(0\le s\le z_{D'})\label{hi}
+\end{align}
+where for every $D'>D$ there exists $0<z_{D'}\le Z$.
+Define
+\begin{equation}\label{value}
+ A=A(c,D)=\frac{c(38u-11)-13uD/c}{3}>0.
+\end{equation}
+For each $\epsilon>0$ there exist $t,C>0$ such that for all
+sufficiently large $m$ and all real $1\le x\le tm$,
+\begin{equation}\label{central}
+                     |R_m(x)-A Y|\le C+\epsilon Y .
+\end{equation}
+For the wire arcs of Section~\ref{tensor}, with $c,D$ as in
+Propositions~\ref{oper} and~\ref{arc}, there is $M>0$ such that
+for all sufficiently large $m$,
+\begin{equation}\label{wirebound}
+          |R_m(x)-AY|\le M \qquad (1\le x,\ x^5\le m^3).
+\end{equation}
+In this case $N_m$ is also the least feasible list size for exact
+tensor conversion, over every field and every tree as specified there.
+\end{theorem}
+
+The constants may depend on the fixed curve. No continuity away
+from zero is required. The sign in \eqref{value} follows from
+$u>2/3$ and $D\le c^2/2$. To read \eqref{central}, first take
+$\epsilon=1$. For every fixed $K>0$ the error $R_m(x)$ is bounded
+uniformly on $1\le x\le K\sqrt m$. Next let $m$ grow along any sequence
+with $x\ge1$ eventually, $d\to0$ and $Y\to\infty$. Divide
+\eqref{central} by $Y$ and then let $\epsilon$ decrease to zero.
+This gives
+\begin{equation}\label{md}
+ \log N_m(d^2)=m\log4+\tfrac12\log(m/x)-\Lambda x+A Y+o(Y).
+\end{equation}
+Thus, when $d\to0$ and $Y\to\infty$, the uncorrected error tends to positive infinity above the
+square-root range. The conclusion is sharp in this sense even on the
+wire curves. At $Y$ bounded we do not identify a limiting constant.
+For the general class the $o(Y)$ error may obscure the logarithmic
+term when $Y/\log m\to\infty$. On wire arcs \eqref{wirebound}
+preserves that term up to $m^{3/5}$. We do not claim optimality of
+this upper endpoint.
+
+\paragraph{Why this precision matters.}
+At $x=\sqrt{m\log\log m}$ a factor polynomial in $m$ can hide the
+entire curvature correction. At $x$ of order $\sqrt{m\log m}$ the
+correction competes with the logarithm in the inverse problem.
+Section~\ref{prices} gives the explicit sign change for integer
+lists. Neither comparison can be read from an exponential rate alone.
+
+\paragraph{Proof strategy.}
+The leading one-interval bound at multiplier $q$ is tight at length
+$u/q$. Shifting the tight length changes the coefficient of $q^{-2}$
+in the total mass. Summing nearby tests recovers the factor
+$\sqrt{m/x}$ in the count. For the upper bound a change of coordinates
+eliminates a cubic moment from a divisor allocation. Its quadratic
+moment then affects how many integer allocations survive the price
+test. Counting at an exact integer total contributes $m^{-1/2}$,
+which combines with $O(m/\sqrt x)$ possible widths. The two
+computations give the same $A$. Sections~\ref{sec-scalar}--\ref{scount}
+establish \eqref{md} directly. Section~\ref{finish} supplies the
+bounded range and proves \eqref{central} without any regularity
+assumption on $x$ as a function of $m$.
+ Section~\ref{residual} proves
+\eqref{wirebound} by bounding the jump in the stopping rule and
+counting all totals together. It resolves the residual price at
+the integer budget where the two larger terms cancel.
+
+\section{Wire lists on a tree of squares}\label{tensor}
+Start with one vertex and repeatedly attach a square at a single existing
+vertex with its three remaining vertices new. Use $m\ge1$ squares with
+cyclic vertices $A_i,B_i,C_i,D_i$. A wire of positive integer dimension $w$
+between two sites is the tensor $\sum_{j=1}^w e_j\otimes e_j$.
+Products group legs at each site. Restriction permits arbitrary linear
+maps on the entire space at each site, including an articulation.
+
+Fix distinct positive integer demands $a_1,a_2$. At positive integer block length $n$ the target
+has wires $A_iC_i,B_iD_i$ of dimensions $2^{na_1},2^{na_2}$.
+A profile assigns positive integer dimensions to all sides, with
+\[
+ X_i=n^{-1}\log_2(w_{A_iB_i}w_{C_iD_i}),\qquad
+ Y_i=n^{-1}\log_2(w_{B_iC_i}w_{D_iA_i}).
+\]
+The normalized price in bits is $\sum_i(\xi X_i+\zeta Y_i)$ for fixed $\xi,\zeta>0$.
+Put $P=a_1+a_2$, $d_0=|a_1-a_2|$, and require $\xi d_0/(\zeta P)=2$.
+Let $C_0=\xi P+\zeta d_0$.
+For fixed positive integers $m,L$, say $\delta\ge0$ is feasible if for every $\epsilon>0$
+and all sufficiently large integers $n$ there are $L$ profiles of
+price at most $m(C_0+\delta)+\epsilon$ whose restricted tensors sum
+exactly to the target over the chosen field. Repetitions and zero
+images are allowed. The flexible version permits $J\ge1$ images,
+each using one of the $L$ profiles, with $\log_2 J\le n\epsilon$.
+The profiles may vary with $n,\epsilon$.
+
+
+To spell out the quantifiers, let $S_\ell$ denote the source tensor
+of profile $\ell$, with all incident legs grouped, and let $T$ denote
+the target. For an assignment $\ell(j)$ of terms to the profiles,
+the required equality in coordinates is
+\[
+ T(z)=\sum_{j=1}^{J}\sum_y S_{\ell(j)}(y)
+                 \prod_{v\in V} M_{j,v}(z_v,y_v).
+\]
+Here $z$ and $y$ range over target and corresponding source indices.
+Each matrix can depend on the term. The fixed version uses $J=L$
+and $\ell(j)=j$. The bound applies to each profile individually.
+The number of distinct purchases is bounded by $L$ in both versions.
+The limit in $n$ is taken at fixed $m,L$, over a fixed field.
+The resulting threshold is then studied as $m$ increases.
+
+Several ingredients of the reduction have substantial precedents.
+For the common placement and cut obstruction see
+\cite[Sections 12.7--12.10]{feng} and
+\cite[Lemma 2.1 and Section 5]{zrl}. Choosing finitely many
+dominating corners to minimize peak cost is the finite-adaptability
+problem of Bertsimas and Caramanis \cite[Sections 2 and 5]{bc},
+here with a curved uncertainty set. A fixed-list tensor formula
+on a line already appears in \cite[Theorem 6]{ald}. We give the
+reduction because the allocation of side dimensions and the order
+of quantifiers affect the conclusion.
+
+\begin{proposition}[Operational interpretation]\label{oper}
+Over any field both feasibility tests hold precisely for
+$\delta\ge E_{m,L}$ for the interval data
+\[
+ Z=\zeta(P-d_0),\quad
+ h(s)=\xi\big(P-\sqrt{P^2+d_0^2-(d_0+s/\zeta)^2}\big),\quad
+ c=\frac{4+(\xi/\zeta)^2}{2\xi P}.
+\]
+Here $E_{m,L}$ is the minimum nonnegative $\delta$ for which
+$L$ boxes suffice. In particular the price threshold is attained
+in the asymptotic definition, with $n$ taken to infinity first.
+\end{proposition}
+\begin{proof}
+Existence of the geometric minimum follows from compactness of
+the endpoint arrays and continuity of $h$. Exact coverage is closed
+by intersecting the closed conditions for each point. At zero excess
+any box containing the origin is the origin alone, since $h(0)=0$.
+The finitely many other boxes would miss a neighborhood of it.
+Thus $E_{m,L}>0$.
+For each $\delta>0$ it follows that $N_m(\delta)\le L$ exactly when
+$E_{m,L}\le\delta$, since labels may repeat.
+Use the arc $\arc=\{(X,Y)\in[0,P]^2:X^2+Y^2=P^2+d_0^2\}$.
+For each $B\ge0$ we verify that a feasible list of size $L$ exists
+at limiting price bound $B$ exactly when there exist $L$ nonnegative
+coordinatewise upper corners of price at most $B$ covering $\arc^m$.
+The construction chooses how to split each aggregate between the two
+opposite sides. A counterexample to prescribing the split appears below.
+
+\paragraph{Spectral inputs.}
+We use two comparisons from \cite{geometry}. For necessity use an
+ordinary Euclidean log-price in bits. On nonzero tensors it is
+monotone under restriction and additive on products of nonzero factors. A wire contributes its length times its log
+dimension. Moving a tensor between placements costs at most the sum
+of site displacements weighted by log leg dimensions. For a nonzero ordinary sum of $J$ images, discard any zero images.
+Its price is at most the largest remaining price plus
+the price of a common bit times $\log_2 J$. We will choose a single term for all squares of a given tuple.
+Its selection requires only a nonzero image. We do not assume
+that every nonzero image has positive price.
+
+For sufficiency use normalized spectral points on tensor classes.
+Their values respect restriction, multiply on tensor products and
+add on direct sums. A binary wire's log-value is its spectral
+distance. Strict domination at every point gives restriction of
+all positive powers up to a fixed direct multiplicity, by the strict
+comparison theorem. These inputs are applied at fixed $m$ over the
+chosen field.
+
+\paragraph{Necessity.}
+For a chosen tuple $(x_i,y_i)$ place the cyclic vertices of each square
+at unit vectors $u_i,v_i,-u_i,-v_i$ in the plane, with
+$\|a_1 u_i-a_2 v_i\|=x_i$ and $\|a_1 u_i+a_2 v_i\|=y_i$.
+The cosine $(y_i^2-a_1^2-a_2^2)/(2a_1a_2)$ is in $[-1,1]$. Rotate each new square at its
+attachment to get one placement $p$ on the vertices $V$. If $w_s$
+denotes the incident target bits per copy, then
+$\sum_s w_s=2W$ and $\sum_s w_s p_s=0$ for $W=mP$.
+For a chosen square separate $A_i,D_i$ from $B_i,C_i$, leaving
+every other square monochromatic. Such an extension exists because
+the other components attach to single vertices of this square.
+The vector $\sum_{s\text{ on the first shore}} w_s p_s$ has norm $x_i$ and the crossing supply
+is $X_i$ in normalized bits. Separating $A_i,B_i$ from $C_i,D_i$
+gives the pair $y_i,Y_i$.
+
+At $p$, the target has planar log-price $2nW$ because each diagonal spans a diameter. The target is nonzero. Apply the ordinary-sum
+inequality to the subfamily of nonzero images to select a term of price at least
+$2nW-|V|\log_2 J$. Here the price of a common bit is at most
+$|V|$ by transport to the origin. For any one cut write $x,X$
+for the two associated numbers and $e$ for the unit direction of the
+shore sum, arbitrary when zero. Move the shores to $\pm\tau e$,
+$\tau>0$. The supply now has price $2\tau nX$. By monotonicity and
+the transport bound, the chosen term's original price is at most this
+plus
+\[
+ n\sum_s w_s\|p_s-\sigma_s\tau e\|
+ \le n(2W+W\tau^2-2\tau x),
+\]
+where $\sigma_s$ is the shore sign. Use $2r\le1+r^2$ and cancellation
+of the full vertex sum. This proves
+$x\le X+\tau W/2+|V|\log_2 J/(2n\tau)$ on every cut for a single term.
+Choose $\epsilon=\tau^2$ in the flexible test. Increasing every
+coordinate of every corner by $\tau(W+|V|)/2$ covers the whole arc
+product. Clip at $P$, then pass to a limit as $\tau\downarrow0$.
+Coverage is closed for each point and hence for their intersection.
+The fixed test implies the flexible test since $L$ is fixed.
+
+\paragraph{Sufficiency.}
+At a normalized spectral point, binary wire log-prices are distances
+in a $\cat$ space \cite{geometry}. Write $p,q$ for the diagonals,
+$u'=(AB+CD)/2$, $v'=(BC+DA)/2$ for the opposite-side means.
+The quadrilateral comparison \cite{bn} gives
+$p^2+q^2\le BC^2+DA^2+2AB\cdot CD$.
+Adding its rotation yields $p^2+q^2\le2((u')^2+(v')^2)$,
+while triangles give $p,q\le u'+v'$. It follows that
+\[
+ a_1p+a_2q\le\max_{(x,y)\in\arc}(u'x+v'y).
+\]
+Indeed take $a_1\ge a_2$ by interchanging diagonal labels. If
+$d_0u'>Pv'$, combine the disk support inequality at
+$(u'+v',u'-v')$ with $p\le u'+v'$ using multipliers
+$a_2/(u'-v')$ and $a_1-a_2(u'+v')/(u'-v')$ to get $Pu'+d_0v'$.
+Interchange $u',v'$ in the other extreme case. In the middle range
+the radial point parallel to $(u',v')$ on the circle belongs to
+$\arc$, so Cauchy--Schwarz suffices. Zero means are immediate.
+
+Fix a positive integer $k$. For each arc tuple round $kx_i/2$ and $ky_i/2$ up to integer bits
+on each of the two corresponding sides. This gives finitely many
+networks $Q_j$, $1\le j\le r$. Keep a generating tuple for each.
+The target $T_k$ is dominated in value at every spectral point by
+some $Q_j$. With $s=1+r$ the factor two makes the comparison of
+$T_{ks}$ with $2\bigoplus_j Q_j^{\otimes s}$ strict. By strict
+spectral comparison \cite{geometry}, for some integer $f\ge1$
+and every positive integer $l$,
+\[
+ T_{ksl}\preceq f\left(2\bigoplus_{j=1}^r Q_j^{\otimes s}\right)^{\otimes l}.
+\]
+Integer factors denote direct multiplicities.
+Each of the $f(2r)^l$ words on the right has a mean generating tuple
+in the product of the disks and in $[d_0,P]^{2m}$. Increasing its
+second coordinate in each square reaches the arc. One corner of the
+cover therefore dominates every coordinate of the mean simultaneously.
+
+Group words by that corner. For a corner coordinate $X$ pad each
+corresponding side to $\lfloor sl(kX/2+1)\rfloor$ bits, safe by
+integrality, and add $f+sl$ bits to every side. By connectivity,
+equating the extra incident labels at each vertex yields a common
+selector of size at least $f(2r)^l$, since $2^f\ge f$ and $2^s\ge2r$. Each fixed label has one
+consistent assignment. It selects the whole direct multiplicity
+by blockwise local maps \cite{geometry}. Restricting the $L$ blocks
+individually and summing their images gives the target. For prescribed
+$n$ take $l=\lfloor n/(ks)\rfloor+1$ and project the surplus copies
+at a unit coefficient. Each profile costs at most
+$(ksl/n)B+2(f+2sl)m(\xi+\zeta)/n$. At fixed $k$ this bound tends to $B+4m(\xi+\zeta)/k$. Choose $k$ large and then
+$n$ sufficiently large.
+
+\paragraph{Intervals.}
+Parameterize by $s=\zeta(Y-d_0)$. A corner meets the arc in an
+interval or the empty set. The tight coordinates for $[s,t]$ are
+$P-h(s)/\xi$ and $d_0+t/\zeta$, at price $C_0+t-h(s)$.
+Replace empty boxes by duplicates. This proves the threshold.
+Squaring the circle relation gives
+\[
+ 2\xi P(h(s)-2s)=h(s)^2+(\xi/\zeta)^2s^2.
+\]
+In particular $h(s)\ge2s$ and $h(s)\ge2s+cs^2$ on the whole arc.
+\end{proof}
+
+\begin{proposition}[Physical coefficient]\label{arc}
+Every such arc satisfies \eqref{lo}--\eqref{hi} with
+\[
+ D=\frac{2c}{\xi P},\qquad
+ \frac D{c^2}=\frac{d_0^2}{P^2+d_0^2}<\tfrac12 .
+\]
+\end{proposition}
+\begin{proof}
+Rationalization gives $h(s)/s\to2$ at zero. For $s>0$ write
+$h(s)=2s+C(s)s^2$. Dividing the circle identity by $s^2$ gives
+$C(s)=((h(s)/s)^2+(\xi/\zeta)^2)/(2\xi P)$, so $C(s)\ge c$
+and $C(s)\to c$. In particular $C(s)\le c+1$ near zero. Substitute again to obtain
+\[
+ h(s)=2s+cs^2+
+ \frac{4C(s)+C(s)^2s}{2\xi P}\,s^3 .
+\]
+The last coefficient is at least $D$ and tends to $D$.
+The ratio follows from $\xi/\zeta=2P/d_0$.
+\end{proof}
+For $a_1=3,a_2=4,\xi=14,\zeta=1$, we obtain
+\[
+ C_0=99,\qquad Z=6,\qquad c=50/49,\qquad
+ D=50/2401,\qquad A=(1887\log2-550)/147 .
+\]
+Proposition~\ref{oper} identifies the count in Theorem~\ref{count}
+with the least feasible list length. In particular the same count
+works for every field and every permitted attachment pattern.
+
+\paragraph{Why the dimensions have to be chosen.}
+Consider this numerical example with a single square and a single
+profile. In the order $AB,CD,BC,DA$, prescribe at every $n\ge1$
+\[
+                   (2^{7n},1,2^{7n},1).
+\]
+The normalized corner is $(7,7)$. It covers the entire arc and
+costs $105$. Hence the existential criterion at price $105$ is
+satisfied. But this prescribed source has rank one across the cut
+isolating $D$. Every local image has rank at most one there, while
+the target has rank $2^{4n}$. Subadditivity of matrix rank requires
+$J\ge2^{4n}$ even with unrelated maps in different terms. Already
+the tolerance $\epsilon=1$ precludes such a flexible scheme.
+This proves that an aggregate certificate cannot validate an
+arbitrary prescribed split.
+
+\section{The price of shortening the list}\label{prices}
+
+Use the wire data of Section~\ref{tensor}. For any eventually
+positive integer budgets $L_m$, write
+\[
+ s=s_m=\log(4^m\sqrt m/L_m),\qquad E=E_{m,L_m},\qquad A=A(c,D).
+\]
+The centering includes $\tfrac12\log m$, the contribution of the
+width count before inversion. This term affects even the sign of
+the answer at the calibration below.
+
+\begin{corollary}[Integer budgets]\label{inverse}
+If $s\to\infty$ and $s/m\to0$, then
+\begin{equation}\label{oldinverse}
+ \Lambda m\sqrt E=s-\tfrac12\log s+O(1+s^2/m).
+\end{equation}
+If also $s^2/m\to\infty$, then
+\begin{equation}\label{price}
+ \Lambda m\sqrt E=s-\tfrac12\log s+
+                 \frac A{\Lambda^2}\frac{s^2}m+o(s^2/m).
+\end{equation}
+If $s\to\infty$ and $s^2/(m\log s)\to t\in[0,\infty)$, then
+\begin{equation}\label{transition}
+ \frac{\Lambda m\sqrt E-s}{\log s}\longrightarrow
+           -\tfrac12+\frac{tA}{\Lambda^2}.
+\end{equation}
+In particular, let $j>0$ be fixed, and set
+\begin{equation}\label{budget}
+ \rho_*=\frac{\Lambda}{2u\sqrt A},\qquad
+ k_m=\lfloor j\rho_*\sqrt{m\log m}\rfloor,\qquad
+ L_m=2^{\max\{0,\,2m-k_m\}} .
+\end{equation}
+Then the limit in \eqref{transition} equals $(j^2-1)/2$.
+For $j<1$ we eventually have $\Lambda m\sqrt E<s$, while for
+$j>1$ the inequality is reversed. At $j=1$ the limit vanishes,
+and more precisely
+\begin{equation}\label{quarter}
+       \Lambda m\sqrt E-s=-\tfrac14\log\log m+O(1),\qquad
+       \Lambda m\sqrt E<s\quad\text{eventually}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Write $W=s^2/m$ and put
+$x_\pm=(s-\tfrac12\log s\pm B(1+W))/\Lambda$ for a fixed $B>0$.
+Since $W=o(s)$, both $x_\pm/s\to1/\Lambda$. Both probes therefore
+lie in the range of \eqref{central} with $\epsilon=1$. Substituting,
+\[
+ \log N_m((x_\pm/m)^2)-\log L_m=
+ \mp B(1+W)-\tfrac12\log(x_\pm/s)+R_m(x_\pm).
+\]
+The last two terms together are bounded in absolute value by a
+constant times $1+W$ independently of fixed $B$, since eventually
+$x_\pm/s$ lies between $1/(2\Lambda)$ and $2/\Lambda$.
+By Proposition~\ref{oper}, $N_m((x/m)^2)\le L_m$ is equivalent to
+$m\sqrt E\le x$ for $x>0$. Choose $B$ larger than the constant and
+bracket the attained threshold to get \eqref{oldinverse}.
+
+Now let $W\to\infty$ and test any fixed real $B$ at
+$x_B=(s-\tfrac12\log s+BW)/\Lambda$.
+We have $x_B/s\to1/\Lambda$, so $x_B/m\to0$ and $x_B^2/m\to\infty$.
+Equation~\eqref{md} gives
+\[
+ \frac{\log N_m((x_B/m)^2)-\log L_m}{W}
+  =-B-\frac{\log(x_B/s)}{2W}+A(x_B/s)^2+o(1)
+  \ \longrightarrow\ A/\Lambda^2-B .
+\]
+By Proposition~\ref{oper} and attainment,
+$N_m((x_B/m)^2)\le L_m$ is equivalent to $m\sqrt E\le x_B$
+for large $m$. Choosing $B$ on either side of $A/\Lambda^2$
+proves \eqref{price}, without continuity of the count or any
+assumption on the jumps of the budget. In \eqref{transition}
+we always have $s/m\to0$ by multiplication by $\log s/s$.
+If $t=0$, divide \eqref{oldinverse} after subtracting $s$ by $\log s$.
+If $t>0$, then $W\to\infty$ and we can use \eqref{price} instead.
+
+For \eqref{budget}, $k_m=o(m)$, so eventually
+$s=\tfrac12\log m+u k_m$. Division by $\sqrt{m\log m}$
+gives the limit $u j\rho_*$, since the rounding loss is less
+than one bit. Taking logarithms gives $\log s/\log m\to1/2$.
+Thus $t=2(uj\rho_*)^2$, proving the stated limit.
+The bounded error needed for \eqref{quarter} is established in
+Section~\ref{residual}, which completes the inversion at $j=1$.
+\end{proof}
+
+
+By \eqref{value} the critical bit scale has the alternate expression
+\[
+ \rho_*=\frac{3}{\sqrt{38u-11-13u\,d_0^2/(P^2+d_0^2)}}.
+\]
+It depends only on the relative imbalance of the two demands.
+Dropping $\tfrac12\log m$ from the subtracted centering in
+\eqref{transition} would raise the limit by one for \eqref{budget}.
+The price excess itself remains positive. The correction
+in \eqref{quarter} uses the calibrated loss in \eqref{budget}.
+At the full list size a different logarithm survives.
+
+\begin{corollary}[The exact power]\label{power}
+If $L_m=4^m$, then
+\begin{equation}\label{loglog}
+ 2\Lambda m\sqrt E=\log m-\log\log m+O(1),\qquad
+ E\left(\frac m{\log m}\right)^2\to\frac{1}{48c(\log2)^2}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Here $s=\tfrac12\log m$ and $s^2/m\to0$. Equation~\eqref{oldinverse}
+gives the first equality. Divide by $\log m$ and square to obtain
+the second. For the example with demands $3,4$ the limit is
+$49/(2400(\log2)^2)$.
+\end{proof}
+
+\section{A shifted interval estimate}
+\label{sec-scalar}
+
+Put \(u=\log 2\). The interval estimate will be used at several values
+of the positive parameter \(q\). Its dependence on the interval length
+must therefore remain visible. At leading order the normalized interval mass
+\(4e^{-y}(1-e^{-y})\) is maximized at \(y=q(t-s)=u\). Its displacement to first order changes the coefficient
+at order \(q^{-2}\).
+
+Extend \(h\) arbitrarily beyond \(Z\). In this section \(D\) denotes
+a local upper coefficient. For fixed \(c,D\) write
+\[
+  \mathcal R(c,D)=u^2\bigl((38u-11)c^2-13uD\bigr).
+\]
+Define
+\[
+\begin{aligned}
+  M(s)&=\max\{u/2,\,u+c(1-2u)s\},\qquad \beta=c(2u-3u^2),\\
+  \psi(w)&=\min\{1,w^2\},\\
+  \Pi_q(s,t)&=\psi\bigl(q(t-s)-M(s)-\beta/q\bigr).
+\end{aligned}
+\]
+The lower bound \(M(s)\ge u/2\) will allow comparisons between prices
+on every interval. The maximum leaves the affine expression unchanged
+near the origin.
+
+\begin{lemma}[Trial]\label{lem-scalar-trial}
+Let \(c,D>0\), \(0<z\le Z\), and suppose that
+\[
+  h(s)\le 2s+cs^2+Ds^3 \qquad (0\le s\le z).
+\]
+For every \(\varepsilon>0\) and all sufficiently large real \(q\)
+there is a nonincreasing function \(F_q\) on \([0,\infty)\),
+continuous on \([0,Z]\), with \(F_q(Z)=0\) and
+\begin{equation}\label{eq-scalar-mass}
+  F_q(0)\ge
+  \exp\left(-\frac{3u^2c}{q}+
+       \frac{\mathcal R(c,D)-\varepsilon}{q^2}\right).
+\end{equation}
+With some fixed \(\gamma>0\), every \(0\le s\le t\)
+satisfies
+\begin{equation}\label{eq-scalar-cell}
+  4\bigl(F_q(s)-F_q(t)\bigr)
+  \le \exp\left(q(t-h(s))+\frac{\varepsilon}{q^2}
+                       -\gamma\Pi_q(s,t)\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{The exponential profile.} We use \(\gamma=10^{-5}\).
+For real \(X_0,X_1\) and \(\eta=X_1-X_0-u\), elementary algebra gives
+\begin{equation}\label{eq-scalar-square}
+\begin{aligned}
+  4(e^{-X_0}-e^{-X_1})
+    &=e^{-2X_0+X_1}\bigl(1-(e^{-\eta}-1)^2\bigr)\\
+    &\le \exp\bigl(-2X_0+X_1-(e^{-\eta}-1)^2\bigr).
+\end{aligned}
+\end{equation}
+Indeed \(e^{-\eta}=2e^{X_0-X_1}\), and \(1-r^2\le e^{-r^2}\)
+for every real \(r\). We choose the exponent of the profile so that
+the square in \eqref{eq-scalar-square} cancels the terms arising from
+the displacement.
+
+Write \(v=1/q\), \(R=5\log q\), and set
+\[
+\begin{aligned}
+  P(S)&=c(S^2+2uS+3u^2),\\
+  Q(S)&=-D(S^3+3uS^2+9u^2S+13u^3)\\
+      &\quad+c^2\bigl((4u-1)(S^2+2uS+3u^2)\\
+      &\hspace{55pt} +(14u^2-4u)(S+u)+12u^3-4u^2\bigr),\\
+  \phi(S)&=S+vP(S)-v^2Q(S),\qquad G(S)=e^{-\phi(S)}.
+\end{aligned}
+\]
+The proposed function is
+\[
+  F_q(s)=G(\min\{qs,R\})-G(R).
+\]
+To see how the polynomials enter the estimate, put
+\[
+  K(S)=c(S+2u),\qquad p(S)=c(2uS+3u^2).
+\]
+In the following identities \(K=K(S)\) and \(p=p(S)\).
+Expanding the displayed polynomials gives
+\begin{equation}\label{eq-scalar-polynomials}
+\begin{aligned}
+  2P(S)-P(S+u)&=cS^2,\\
+  P(S+u)-P(S)&=p,\\
+  2Q(S)-Q(S+u)&=-DS^3-K^2+2Kp,\\
+  P(U)-P(S+u)&=2K(U-S-u)+c(U-S-u)^2.
+\end{aligned}
+\end{equation}
+One can recover the formula for \(Q\) from the third identity.
+The operator \(\mathcal L f(S)=2f(S)-f(S+u)\) sends
+\[
+  1,\quad S+u,\quad S^2+2uS+3u^2,\quad
+  S^3+3uS^2+9u^2S+13u^3
+\]
+to \(1,S,S^2,S^3\), respectively. The coefficients of
+\(1,S,S^2\) in \((-K^2+2Kp)/c^2\) are \(12u^3-4u^2\),
+\(14u^2-4u\) and \(4u-1\). Applying the inverse on this basis yields
+the displayed polynomial. In particular \(P(0)=3u^2c\) and \(Q(0)=\mathcal R(c,D)\).
+
+\smallskip
+\noindent\emph{Uniform control up to the cutoff.}
+For \(J=P,Q\) let \(J[U,V]\) be the polynomial obtained by factoring
+\(J(U)-J(V)=(U-V)J[U,V]\), including \(U=V\) by continuity.
+For \(R\ge1\) and \(0\le S,U\le R\), a single bound \(H=CR^3\)
+with \(C\ge1\) depending only on \(c,D\) controls the absolute values of
+\[
+\begin{gathered}
+  c,\quad P(S),\quad Q(S),\quad K,\quad p,\\
+  P[U,S],\quad Q[U,S],\quad P[U,S+u],\quad Q[U,S+u],\\
+  P(U)-P(S+u),\qquad Q(U)-Q(S),\\
+  -K^2+2Kp-\bigl(Q(U)-Q(S+u)\bigr).
+\end{gathered}
+\]
+Indeed these are polynomials of total degree at most three in \(S,U\).
+One may take \(C\) to be the maximum of one and their respective sums
+of absolute coefficients. This also covers \(S+u>R\).
+
+Set \(\tau=vH\). Increase the lower threshold on \(q\) until
+\[
+\begin{gathered}
+  R\ge1,\qquad R/q\le z,\qquad |c(1-2u)|R/q\le u/2,\\
+  \tau\le10^{-6},\qquad 500\tau^3\le\varepsilon/q^2,\qquad
+  \varepsilon/q^2\le1,\qquad e^3\le\varepsilon q^3.
+\end{gathered}
+\]
+This is possible since \(q^2\tau^3=C^3(5\log q)^9/q\to0\).
+A quantity bounded in absolute value by \(H\) contributes at most
+\(\tau\) after multiplication by \(v\), and at most \(\tau^2\) after
+multiplication by \(v^2\). Thus \(|\phi(S)-S|\le\tau+\tau^2\le1\)
+on \([0,R]\), and
+\[
+  \phi(U)-\phi(S)=(U-S)\bigl(1+vP[U,S]-v^2Q[U,S]\bigr).
+\]
+The last factor is at least \(1-\tau-\tau^2>0\). Hence \(F_q\) is
+continuous and nonincreasing, with \(F_q(s)=0\) for \(s\ge R/q\).
+
+For the mass at zero put \(\ell=-\phi(0)-\varepsilon/q^2\), the
+exponent in \eqref{eq-scalar-mass}. Since \(\ell\ge-2\), we have
+\[
+  G(R)\le e^{1-R}=\frac{e}{q^5}
+      \le e^{-2}\frac{\varepsilon}{q^2}
+      \le e^\ell\frac{\varepsilon}{q^2}.
+\]
+Also \(G(0)=e^\ell e^{\varepsilon/q^2}
+\ge e^\ell(1+\varepsilon/q^2)\). Subtraction proves
+\eqref{eq-scalar-mass}.
+
+\smallskip
+\noindent\emph{The displacement.}
+First assume \(0\le S=qs\le U=qt\le R\). Write
+\[
+  \Delta=U-S-u,\qquad w=\Delta-v(K-p),\qquad \alpha=vK.
+\]
+Here \(K-p=c((1-2u)S+2u-3u^2)\) and \(M(s)=u+c(1-2u)s\).
+Consequently \(w=q(t-s)-M(s)-\beta/q\) and
+\(\Pi_q(s,t)=\psi(w)\). Define
+\[
+\begin{aligned}
+  \eta&=\phi(U)-\phi(S)-u,\\
+  B&=vc\Delta^2-v^2\bigl(Q(U)-Q(S+u)\bigr),\\
+  E&=2\alpha w+\alpha^2+B.
+\end{aligned}
+\]
+Substitution from \eqref{eq-scalar-polynomials} gives the exact identities
+\begin{equation}\label{eq-scalar-decomposition}
+\begin{aligned}
+  -2\phi(S)+\phi(U)
+    &=U-2S-vcS^2-v^2DS^3+E,\\
+  E&=v\bigl(P(U)-P(S+u)\bigr)\\
+    &\quad+v^2\bigl(-K^2+2Kp-Q(U)+Q(S+u)\bigr),\\
+  \eta-(w+\alpha)
+    &=v\bigl(P(U)-P(S+u)\bigr)-v^2\bigl(Q(U)-Q(S)\bigr).
+\end{aligned}
+\end{equation}
+In the second line, expanding the \(P\) difference gives
+\(2vK\Delta+vc\Delta^2\). Combining \(2vK\Delta\) with
+\(v^2(-K^2+2Kp)\) gives precisely \(2\alpha w+\alpha^2\).
+This is the role of the two terms involving \(K,p\) in the equation
+for \(Q\).
+
+The uniform bounds give
+\[
+  |\alpha|\le\tau,\quad |\Delta|\le |w|+2\tau,\quad
+  E\le\tau+\tau^2\le2\tau,\quad |\eta-w|\le3\tau.
+\]
+Factoring the differences at \(S+u\) also gives
+\begin{equation}\label{eq-scalar-fine}
+\begin{aligned}
+  |\eta-(w+\alpha)|
+    &\le \tau|\Delta|+\tau^2\le\tau(|w|+3\tau),\\
+  B&\le\tau\Delta^2+\tau^2|\Delta|\\
+   &\le\tau(|w|+2\tau)^2+\tau^2(|w|+2\tau).
+\end{aligned}
+\end{equation}
+
+\smallskip
+\noindent\emph{The square near and away from its center.}
+We claim that \(r=e^{-\eta}-1\) satisfies
+\begin{equation}\label{eq-scalar-gap}
+  E-r^2\le500\tau^3-\gamma\psi(w).
+\end{equation}
+For every real \(\eta\) the tangent bound for the exponential implies
+\[
+  |\eta|\le |r|(1+|\eta|),\qquad r^2\ge\eta^2-2|\eta|^3.
+\]
+For the first inequality, use \(e^{-\eta}\ge1-\eta\) when \(\eta\le0\)
+and \((1+\eta)e^{-\eta}\le1\) when \(\eta\ge0\).
+For the second, only \(|r|<|\eta|\) needs attention. Then
+\(|\eta|-|r|\le|\eta||r|\le|\eta|^2\), and multiplication by
+\(|\eta|+|r|\le2|\eta|\) proves the bound.
+
+For \(|w|\le1/64\) let \(W=|w|+3\tau\). Both \(|\eta|\) and
+\(|w+\alpha|\) are at most \(W\). By \eqref{eq-scalar-fine},
+\[
+  (w+\alpha)^2-\eta^2\le2\tau W^2,\qquad B\le2\tau W^2.
+\]
+Using \(2\alpha w+\alpha^2=(w+\alpha)^2-w^2\) now gives
+\[
+\begin{aligned}
+  E-r^2
+  &\le -w^2+4\tau W^2+2|\eta|^3
+   \le -w^2+4W^3\\
+  &\le -w^2+16|w|^3+432\tau^3
+   \le -\tfrac34 w^2+500\tau^3.
+\end{aligned}
+\]
+We used \(2\tau\le W\) and \((x+y)^3\le4(x^3+y^3)\) for
+\(x,y\ge0\). This proves \eqref{eq-scalar-gap} near the center.
+For \(|w|\ge1/64\) we have \(|\eta|\ge1/64-3\tau\ge1/128\).
+Thus \(|r|\ge|\eta|/(1+|\eta|)\ge1/129\) and
+\[
+  E-r^2\le2\cdot10^{-6}-1/129^2\le-\gamma.
+\]
+This proves \eqref{eq-scalar-gap} throughout the square.
+
+Apply \eqref{eq-scalar-square} with \(X_0=\phi(S)\) and \(X_1=\phi(U)\).
+By the local cubic bound, \(U-2S-vcS^2-v^2DS^3\le q(t-h(s))\).
+Equations \eqref{eq-scalar-decomposition} and \eqref{eq-scalar-gap},
+together with \(500\tau^3\le\varepsilon/q^2\), give
+\eqref{eq-scalar-cell} for \(qt\le R\).
+
+\smallskip
+\noindent\emph{Intervals meeting the tail.}
+If \(qs\ge R\) the interval mass is zero. In the remaining case
+\(qs\le R\le qt\), replace \(t\) by \(t'=R/q\). The mass is unchanged.
+For \(x\le y\) we have \(\psi(y)-\psi(x)\le2(y-x)\).
+Indeed the claim is immediate if \(|x|\ge1\). If \(|x|<1\) and
+\(y\le1\), factor \(y^2-x^2\). For \(y\ge1\) use
+\(1-x^2\le2(1-x)\le2(y-x)\).
+Thus increasing the endpoint from \(t'\) to \(t\) increases the exponent
+on the right of \eqref{eq-scalar-cell} by at least
+\((1-2\gamma)q(t-t')\ge0\). This proves the estimate for every interval.
+\end{proof}
+
+\section{Separated prices give the lower bound}
+We first prove \eqref{md} along any sequence with $m\to\infty$,
+$x\ge1$, $d\to0$ and $Y\to\infty$.
+Apply Lemma~\ref{lem-scalar-trial} with the local coefficient
+$D'>D$ of \eqref{hi}. Use $b_0=ub$ and
+$\mathcal R=\mathcal R(c,D')$, so $b_0^2=3u^2c$ and
+$\mathcal R/b_0^2=A(c,D')$. Fix any $z<A(c,D')$. Choose
+$\varepsilon,\alpha>0$ sufficiently small that
+\[
+ z(b_0+y)^2\le\mathcal R-2\varepsilon\qquad(0\le y\le\alpha).
+\]
+For a box $B=\prod_i[s_i,t_i]$ write $P_q(B)=\sum_i\Pi_q(s_i,t_i)$.
+Any cover $\mathcal B$ under cap $md^2$ satisfies
+\[
+ \sum_{B\in\mathcal B}e^{-\gamma P_q(B)}
+ \ \ge\
+ \exp\left(m\log4-m\left(qd^2+\frac{b_0^2}q
+                 -\frac{\mathcal R-2\varepsilon}{q^2}\right)\right)
+\]
+for every sufficiently large $q$. Indeed, mapping each coordinate
+by $F_q$ covers the cube $[0,F_q(0)]^m$ since $F_q$ is continuous
+on $[0,Z]$ and $F_q(Z)=0$. Bound its volume by the sum of image
+volumes using \eqref{eq-scalar-cell}, and apply
+\eqref{eq-scalar-mass}. One $\varepsilon$ comes from each estimate.
+
+Take $N=\lfloor\sqrt m\rfloor$, $n=\lfloor\sqrt{m/x}\rfloor$,
+and use $q_j=(b_0+\alpha j/N)/d$ for $0\le j<n$.
+Eventually $1\le n\le N$ and all prices diverge uniformly.
+Writing $y=\alpha j/N$, the quantity subtracted from $m\log4$
+in the exponent is
+\[
+ 2b_0x+\frac{y^2 x}{b_0+y}-
+                 \frac{\mathcal R-2\varepsilon}{(b_0+y)^2}Y
+ \ \le\ \Lambda x+4\alpha^2/b_0-zY .
+\]
+Here $N\ge\sqrt m/2$, hence $y^2x\le4\alpha^2$.
+
+Each box contributes bounded total weight across these prices.
+For a single interval, put $w_q=q(t-s)-M(s)-\beta/q$. For $p>q$
+in the list,
+\[
+ q w_p-p w_q=(p-q)(M(s)+\beta/p+\beta/q)
+               \ge(p-q)u/4
+\]
+eventually, uniformly over intervals. If $p=q_k$, $q=q_j$,
+one of the absolute displacements is therefore at least
+$\lambda(k-j)/N$ for $\lambda=\alpha u/(8(b_0+\alpha))<1$.
+Since $D_0=\lambda(k-j)/N<1$, at least one capped square is
+at least $D_0^2$. In particular
+\[
+ P_{q_k}(B)+P_{q_j}(B)
+ \ge m\lambda^2(k-j)^2/N^2\ge\lambda^2|k-j| .
+\]
+Choosing $j$ minimizing $P_{q_j}(B)$ bounds the weight sum by
+$1+2\sum_{l\ge1}e^{-\gamma\lambda^2l/2}$.
+Summing the volume bounds and using $n\ge\sqrt{m/x}/2$ yields
+$R_m(x)\ge zY-O(1)$. Let $z$ increase to $A(c,D')$ and
+$D'$ decrease to $D$ to conclude
+$\liminf R_m(x)/Y\ge A(c,D)$.
+
+
+\section{An upper cover by rounded divisor allocations}
+
+Return to the abstract cover and the notation of Theorem~\ref{count}.
+We now use only the global inequality
+\[
+       h(s)\ge 2s+cs^2+Ds^3\qquad (0\le s\le Z),
+       \qquad c>0,\quad 0<D\le c^2/2.
+\]
+Put
+\[
+  u=\log 2,\quad a=c\left(1-\frac{1}{2u}\right),\quad k=2ac-D,
+  \quad b=\sqrt{3c},\quad \Lambda=2ub.
+\]
+The midpoint and trapezoid bounds for the integral of \(1/t\) from
+\(1\) to \(2\) give \(2/3<u<3/4\) by strict convexity.  Thus
+\(c/4<a<c/3\) and \(k>0\).
+
+For \(m\ge1\) and \(x\ge1\) write \(d=x/m\) and \(Y=x^2/m=md^2\).
+For an allocation \(J=(J_1,\ldots,J_m)\) of nonnegative integers set
+\[
+ \begin{aligned}
+ K&=\sum_i J_i,\qquad Q=\sum_i J_i^2,\qquad r=m+1-K,\\
+ V&=(c-a)Q+2aK+am,\qquad v=\min\{b,\sqrt{V/m}\}.
+ \end{aligned}
+\]
+In particular \(\sqrt a\le v\le b\).  Fix \(\varepsilon>0\) and put
+\[
+ B(v)=\frac{13k}{v^2}+\varepsilon,\qquad F(v)=2xv-B(v)Y.
+\]
+For a constant \(J_*>0\) define
+\[
+ \begin{aligned}
+ &\operatorname{keep}(m,K,c,D,\varepsilon,J_*,x)\\
+ &\quad=\left\{J\in\mathbb Z_{\ge0}^m\ \middle|\
+    \sum_i J_i=K,\quad
+    F(v)-J_*\left(1+\frac{x}{\sqrt m}\right)\le r\right\}.
+ \end{aligned}
+\]
+This is a one-sided condition.  We will find a covering label using an
+allocation that also satisfies \(r\le F(v)\), but the count includes
+all allocations in the displayed set.
+
+\begin{lemma}[Rounding a cover]\label{uppernet}
+Under the global inequality above, for every \(\varepsilon>0\) there
+exist \(\tau_{\mathrm{net}},J_*>0\) such that for all sufficiently large \(m\) and all
+real \(1\le x\le\tau_{\mathrm{net}} m\) there is a cover at excess \((x/m)^2\) per
+coordinate with at most
+\[
+   \frac{J_*m}{\sqrt x}
+   \sum_{K=0}^{m+1}
+   \left|\operatorname{keep}(m,K,c,D,\varepsilon,J_*,x)\right|
+\]
+labels.
+\end{lemma}
+
+\begin{proof}
+We first choose the allocation and a common real width.  A polynomial
+change of coordinate yields a price upper bound through cubic order
+depending on the allocation only through \(K,Q\).  We then round the width on a finite mesh whose spacing is
+determined by the price left over.
+
+\smallskip
+\noindent\textit{Divisor rounding and the stopping condition.}
+Choose \(0<\tau_{\mathrm{net}}\le1\) so small that
+\[
+        2b\tau_{\mathrm{net}}\le\tfrac12,\qquad
+        (13k/a+\varepsilon)\tau_{\mathrm{net}}\le\sqrt a .
+\]
+We impose one further upper bound on \(\tau_{\mathrm{net}}\) below.
+For \(1\le x\le\tau_{\mathrm{net}} m\) these bounds imply \(0\le F(v)\le m/2\)
+throughout the allowed range of \(v\).
+
+Given any \(z\in[0,H]^m\), call an allocation feasible at width \(w\)
+if \(w\ge0\) and
+\[
+                J_iw\le z_i\le(J_i+1)w\qquad(1\le i\le m).
+\]
+The zero allocation is feasible at \(H\).  To increase the total by one,
+take \(w'=\max_i z_i/(J_i+1)\) and increment a maximizing coordinate.
+Before the increment \(w'\le w\), so the old lower bounds still hold at
+\(w'\).  The new lower bound at the incremented coordinate holds with
+equality.  Every upper bound holds by the definition of the maximum.
+This also works for ties and for \(z=0\).
+
+Say that an allocation passes if \(r\le F(v)\).  The zero allocation
+fails and every allocation of total \(m+1\) passes.  Among totals at
+most \(m\) choose the largest admitting a feasible failing allocation.
+Advance one step from such an allocation.  The result passes by
+maximality, has width at most \(H\), and satisfies
+\[
+                   m/2\le K\le m+1,\qquad r\le F(v).
+\]
+Indeed \(r\le m/2\) gives the lower bound on \(K\), and some \(J_i\ge1\),
+so \(w\le J_iw\le z_i\le H\).
+
+Use primes for the predecessor.  Its failure means \(r+1>F(v')\).
+The increment gives \(Q-Q'\le 2\sqrt{Q'}+1\) and \(v'\le v\).
+If \(v'=b\) then \(v=b\).  Otherwise \(V'\le3cm\) and
+\(c-a\ge c/2\) give \(Q'\le6m\), hence \(Q-Q'\le7\sqrt m\) and
+\(V-V'\le10c\sqrt m\).  Taking the minimum with \(3c\) in the squared
+speeds can only reduce their difference.  In either case
+\[
+ \begin{aligned}
+  0\le v^2-(v')^2&\le 10c/\sqrt m,\qquad
+  v-v'\le\frac{10c}{\sqrt a\sqrt m},\\
+  B(v')-B(v)&\le\frac{130kc}{a^2\sqrt m}.
+ \end{aligned}
+\]
+Since \(Y\le x\), it follows that
+\[
+  F(v)-r<1+F(v)-F(v')
+  \le 1+\left(\frac{20c}{\sqrt a}+\frac{130kc}{a^2}\right)
+           \frac{x}{\sqrt m}.
+\]
+Thus the allocation belongs to \(\operatorname{keep}\) whenever
+\(J_*\ge J_{\mathrm{step}}=1+20c/\sqrt a+130kc/a^2\).
+
+\smallskip
+\noindent\textit{The change of coordinate.}
+Set
+\[
+ L=8a^3+6aD,\qquad f(y)=y-ay^2+ky^3+Ly^4,\qquad C=17^4 L .
+\]
+For \(0\le z\le y\) one has \(f(y)-f(z)\ge(y-z)/2\).  In fact,
+\[
+ a(y+z)\le \tfrac12+L(y+z)(y^2+z^2),
+\]
+since if \(a(y+z)>1/2\) then \(y^2+z^2\ge(y+z)^2/2>1/(8a^2)\).
+Factoring \(y-z\) in the polynomial difference now gives the claim.
+In particular \(f(0)=0\) and \(f(y)\ge y/2\).  Every point of \([0,Z]\)
+has a unique nonnegative inverse, lying in \([0,2Z]\).  On this latter
+interval \(f\) is Lipschitz with constant
+\[
+                 \ell=1+3k(2Z)^2+4L(2Z)^3
+\]
+by the derivative bound.
+
+For a nonnegative integer \(j\) and width \(t\ge0\) with \(f(jt)\le Z\)
+we claim
+\[
+ \begin{aligned}
+ f((j+1)t)-h(f(jt))
+    &\le (1-j)t-\bigl((c-a)j^2+2aj+a\bigr)t^2\\
+    &\quad +k(3j^2+3j+1)t^3+Ct^4 .
+ \end{aligned}
+\]
+Indeed let \(y=jt\) and \(q=f(y)\).  The tangents to the square and
+cube at \(y\), together with \(q-y\ge-ay^2\), give
+\[
+ \begin{aligned}
+ cq^2+Dq^3
+ &\ge cy^2+Dy^3+(2cy+3Dy^2)(q-y)\\
+ &\ge cy^2-ky^3-3aDy^4 .
+ \end{aligned}
+\]
+Subtract this and \(2q\) from \(f((j+1)t)\).  The choice of \(k\)
+cancels the term in \(j^3t^3\), leaving the stated cubic.  The quartic
+coefficient is
+\[
+                L\bigl((j+1)^4-2j^4\bigr)+3aD j^4 .
+\]
+Since \(3aD\le L/2\), it is at most \(17^4L\) for \(j\le16\) and
+nonpositive for \(j\ge16\) by \((17/16)^4<3/2\).  This proves the
+claim uniformly even for large individual allocations.
+
+\smallskip
+\noindent\textit{The price available for rounding.}
+Write \(B_0=13k/a\).  Fix \(w_0>0\) so small that for \(0\le t\le w_0\)
+\[
+ \begin{gathered}
+ t\le1,\qquad 3kt\le\min\{c-a,1/4\},\qquad Ct\le a\varepsilon/4,\\
+ \left(B_0+2B_0^2/\varepsilon+\varepsilon/2\right)t\le1/2.
+ \end{gathered}
+\]
+For a passing allocation with \(K\le m+1\) and \(0\le t\le w_0\)
+assume \(f(J_i t)\le Z\)
+for every \(i\).  Summing the last price estimate over \(i\) bounds
+the unrounded price by
+\[
+         (m-K)t-Vt^2+k(3Q+3K+m)t^3+Cmt^4.
+\]
+The nonnegative difference \(V-mv^2\) controls the excess cubic term.
+More precisely,
+\[
+      (c-a)(3Q+3K+m-13m-3)\le 3(V-mv^2).
+\]
+To verify this, replace \(v^2\) on the right by \(3c\), decreasing the
+right side.  It then exceeds the left side by
+\(3(c-a)+3(c-3a)(m-K)\ge0\), since \(3a\le c\) and \(K\le m+1\).
+Multiplying the inequality by \(kt^3/(c-a)\) and using \(3kt\le c-a\)
+allows us to pay for this excess with \((V-mv^2)t^2\).  The remaining
+\(3kt^3\) is at most \(t/4\).  Thus the price is at most
+\[
+               (m-K)t-mv^2t^2+13kmt^3+t/4+Cmt^4.
+\]
+
+For \(A=13k/v^2\le B_0\), expanding around \(d\) gives
+\[
+ A\bigl((vt)^2-d^2\bigr)
+ \le (B_0+2B_0^2/\varepsilon)(vt-d)^2+(\varepsilon/2)d^2 .
+\]
+Here the cross term is bounded using
+\(2B_0 d|vt-d|\le (2B_0^2/\varepsilon)(vt-d)^2+(\varepsilon/2)d^2\).
+Also
+\[
+ Ct^3\le(\varepsilon/4)(vt)^2
+       \le(\varepsilon/2)\bigl((vt-d)^2+d^2\bigr).
+\]
+Adding and multiplying by \(t\), the choice of \(w_0\) gives
+\[
+           13kt^3+Ct^4-B(v)d^2t\le\tfrac12(d-vt)^2 .
+\]
+The passing condition reads \(m-K\le -1+2mdv-B(v)md^2\).
+Substitution and completion of the square therefore bound the price by
+\[
+                 md^2-\tfrac34 t-\tfrac m2(d-vt)^2 .
+\]
+In particular the unit difference between \(r\) and \(m-K\) supplies
+room for rounding even at \(vt=d\).
+
+\smallskip
+\noindent\textit{A finite mesh of widths.}
+For each retained allocation we need a finite list in \([0,2Z]\)
+such that every \(w\in[0,2Z]\) has a list member \(t\) satisfying
+\[
+    t\le w,\qquad \ell(w-t)\le\rho(t),\qquad
+    \rho(t)=\frac{t/m+(d-vt)^2}{9}.
+\]
+Set
+\[
+ p=\frac{\sqrt x}{m},\qquad
+ M(v)=2+2Zv+\frac{36(1+v)}{v},\qquad
+ S(t)=\frac{vt-d}{p+|vt-d|}.
+\]
+The continuous strictly increasing function \(S\) has range of length
+at most \(2\).  In its image start at \(S(0)\), take steps of
+\(p/(\ell M(v))\), and include \(S(2Z)\) as the last point, shortening
+the last step if necessary.  Pull back this list by \(S\).  Its length
+is at most
+\[
+ 1+\left\lceil\frac{2\ell M(v)}p\right\rceil
+ \le C_1\,\frac m{\sqrt x},
+\]
+where we may take
+\[
+ C_1=\ell\left[2\left(2+2Zb+\frac{36(1+b)}{\sqrt a}\right)+2\right],
+\]
+since \(p\le1\) and \(\ell\ge1\).
+
+Take the last list point \(t\le w\) and put \(y=vt-d\), \(y'=vw-d\).
+Clearing denominators gives
+\[
+ p(y'-y)\le (S(w)-S(t))(p+|y|)(p+|y'|),
+\]
+as the extra numerator \(y'|y|-y|y'|\) is nonnegative for \(y'\ge y\).
+Writing \(\Delta=w-t\), the mesh spacing implies
+\[
+ \ell vM(v)\Delta\le(p+|y|)(p+|y'|)
+          \le (p+|y|)^2+(p+|y|)v\Delta .
+\]
+Since \(p+|y|\le2+2Zv\), we get
+\(36(1+v)\ell\Delta\le(p+|y|)^2\).
+Now \(1/m\le p\) and
+\[
+  p^2=d/m\le vt/m+|y|/m
+                 \le vt/m+(p^2+y^2)/2.
+\]
+Consequently \((p+|y|)^2\le 2p^2+2y^2\le4vt/m+4y^2\).
+This proves the required bound on \(\ell\Delta\).
+
+\smallskip
+\noindent\textit{Covering at small widths.}
+Given \(z\in[0,Z]^m\), apply divisor rounding to the inverse coordinates
+\(y_i=f^{-1}(z_i)\in[0,2Z]\), obtaining a retained passing allocation
+and width \(w\).  If \(w\le w_0\), take \(t\) from its mesh as above.
+Use the intervals
+\[
+ \left[f(J_i t),\
+       f((J_i+1)t)+(J_i+1)\rho(t)\right].
+\]
+The left endpoint is at most \(z_i\) by monotonicity.  For the right
+endpoint it suffices to consider \(y_i>(J_i+1)t\).  Then the entire
+interval from \((J_i+1)t\) to \(y_i\) lies in \([0,2Z]\) and has length
+at most \((J_i+1)(w-t)\).  The Lipschitz bound and the mesh property
+give the required inclusion.  This argument never needs a derivative
+bound at polynomial arguments beyond \(2Z\).
+
+As \(K+m\le3m\), the increase over the unrounded price is at most
+\[
+          (K+m)\rho(t)\le\frac{t+m(d-vt)^2}{3}.
+\]
+The price bound already proved for \(t\le w_0\) thus gives total
+excess at most \(md^2\).
+
+\smallskip
+\noindent\textit{Covering at large widths.}
+If \(w>w_0\), then
+\[
+           \sum_i z_i\ge\tfrac12\sum_i y_i
+                        \ge Kw/2\ge mw_0/4 .
+\]
+Apply the same divisor rounding directly to \(z\), and use \(J,K,Q,v\)
+now for this new retained passing allocation.  Its width \(w'\) lies
+in \([0,Z]\) and
+\(\sum_i z_i\le(K+m)w'\le3mw'\), so \(w'\ge w_0/12\).
+Choose a fixed \(\sigma>0\) with
+\[
+          \sigma\le w_0/24,\qquad 12\sigma\le c(w_0/24)^2 .
+\]
+Use the \(C_2=1+\lceil Z/\sigma\rceil\) mesh points
+\(\min\{j\sigma,Z\}\) for \(0\le j<C_2\).  Choose \(t\le w'\le t+\sigma\) from this mesh.  Then
+\(t\ge w_0/24\), and the intervals
+\[
+                  [J_i t,\ (J_i+1)(t+\sigma)]
+\]
+cover \(z\).  Impose the final restriction
+\(2b\tau_{\mathrm{net}}\le c(w_0/24)/4\).  Passing gives
+\(m-K\le2bx\le cmt/4\), and integrality gives \(Q\ge K\ge m/2\).
+Using the quadratic part of the global lower bound on \(h\), the
+total excess is at most
+\[
+   (m-K)t-cQt^2+(K+m)\sigma
+       \le cmt^2/4-cmt^2/2+cmt^2/4=0 .
+\]
+
+\smallskip
+\noindent\textit{Counting labels.}
+Take \(J_*=\max\{J_{\mathrm{step}},C_1+C_2\}\).
+For each allocation in \(\operatorname{keep}\) with \(0\le K\le m+1\),
+include its polynomial mesh intervals and its ordinary mesh intervals
+as two separate lists of boxes.  Although the large-width argument
+finds a second allocation, its label uses only that allocation.
+No pair of allocations has to be recorded.  The two lists together
+use at most \(J_*m/\sqrt x\) labels per allocation since \(m/\sqrt x\ge1\).
+Discard any box missing the cube or exceeding the price budget, testing
+for intersection first so that \(h\) is evaluated only on \([0,Z]\).
+Equivalently, such labels may be replaced by the origin since \(h(0)\ge0\).
+Intersect each surviving box with the cube. The lower endpoints are
+unchanged and the upper endpoints can only decrease. The two cases
+above exhibit a surviving box for every point.
+All constants were chosen independently of \(m,x\), proving the lemma.
+\end{proof}
+
+\section{Counting at an exact integer total}\label{scount}
+
+For a fixed allocation write
+\[
+ S=3cm-V,\qquad
+ T_{\alpha,\beta}=\alpha(K-m)+\beta(3m-Q),\qquad
+ U(\alpha,\beta)=\alpha^2-10\alpha\beta+33\beta^2 .
+\]
+In this section $\alpha,\beta$ are tilting parameters.
+Let $J_1,\ldots,J_m$ be independent with
+$\Pr(J_i=l)=2^{-l-1}$, $l=0,1,\ldots$.
+Each allocation of total $K$ has probability $2^{-m-K}$.
+
+\begin{lemma}[One-sided tilt]\label{tilt}
+Fix $\beta>0$ and $\alpha\in\R$. For every $\delta>0$,
+uniformly over integers $K_0\ge0$, sufficiently large $m$ and
+sufficiently small $d>0$,
+\[
+ \mathbb E\left[{\bf1}_{K=K_0}\exp(dT_{\alpha,\beta})\right]
+ \le \frac{C}{\sqrt m}\exp\big((U(\alpha,\beta)+\delta)md^2\big).
+\]
+The bound with $\alpha=\beta=0$ holds as well.
+\end{lemma}
+
+\begin{proof}
+For $n$ independent coordinates the maximum probability of any total
+is $O(n^{-1/2})$. Indeed the probability at $l\ge0$ is
+$2^{-n-l}\binom{n+l-1}{l}$ by stars and bars, bounded by half
+the largest atom of a fair binomial law of size $n+l-1$.
+The central binomial bound gives the assertion, including $n=1$
+after increasing the constant. This proves the zero case.
+
+Let $T_1=\alpha(J_1-1)+\beta(3-J_1^2)$. The first four raw
+moments of $J_1$ are $1,3,13,75$, by differentiating the generating
+function $(2-z)^{-1}$. Thus $\mathbb ET_1=0$ and
+$\mathbb ET_1^2=2U(\alpha,\beta)$. Since $\beta>0$, $T_1$ is
+bounded above. For fixed $0<\eta<1/2$ and all sufficiently small
+$t>0$ we have
+\[
+ \mathbb E e^{tT_1}\le
+  1+(1+\eta)U(\alpha,\beta)t^2
+  \le \exp((1+\eta)U(\alpha,\beta)t^2).
+\]
+Use $e^y\le1+y+(1+\eta)y^2/2$ for $y$ bounded above by a
+sufficiently small positive constant, by Taylor's formula with
+remainder. No positive exponential moment of $J_1^2$ is needed.
+
+Split the coordinates into two independent blocks with sizes
+$m-\lfloor\eta^2m\rfloor$ and $\lfloor\eta^2m\rfloor$.
+Write the corresponding scores as $T',T''$. For $t=(1+\eta)d$
+\[
+ e^{d(T'+T'')}\le e^{tT'}+e^{tT''/\eta}
+\]
+because one of the exponents on the right is at least the exponent
+on the left. For either term expose the indicated block first.
+The complementary block must hit one exact total. This costs a
+factor at most $C_\eta/\sqrt m$, whatever the exposed values.
+The two exponential moments are each bounded by
+$\exp((1+\eta)^3 U(\alpha,\beta)md^2)$ using the two block sizes.
+Taking $\eta$ sufficiently small proves the claim.
+\end{proof}
+
+\subsection*{Choosing the two tilts}
+Fix $R>A(c,D)$. For small $\varepsilon>0$ put
+\[
+ \begin{aligned}
+ l&=b-\varepsilon,&
+ B_*&=13k/l^2+2\varepsilon,&
+ \sigma&=(u+2\varepsilon)/l,\\
+ \beta&=(c-a)\sigma,&
+ \tau&=2a\sigma-\beta,&
+ G&=2b\tau+U(-\beta,\beta).
+ \end{aligned}
+\]
+We can arrange
+\begin{equation}\label{slack}
+ 0<\varepsilon<\min\{u,b\},\qquad
+ uB_*<R,\qquad uB_*+G<R .
+\end{equation}
+Indeed at $\varepsilon=0$ we have $\beta=c/(2b)$,
+$U(-\beta,\beta)=44\beta^2$, and
+\[
+ G=4uc+2c/3>0,\qquad uB_*+G=A(c,D)
+\]
+by substitution. This explains the choice of $a$. The quadratic
+part of the coordinate change trades a change in the cubic cost
+$13k$ against the exponential moment of the quadratic statistic.
+
+With this $\varepsilon$ choose $\tau_{\mathrm{net}},J_*$
+from Lemma~\ref{uppernet}. Since $d\to0$, eventually
+$x\le\tau_{\mathrm{net}}m$, with $J_*$ fixed.
+
+For each pair $(\sigma_0,\tau_0)$ set
+$\alpha_0=\tau_0-2a\sigma_0$, $\beta_0=(c-a)\sigma_0$.
+Then
+\[
+ \mathcal C(\sigma_0,\tau_0)
+  :=dT_{\alpha_0,\beta_0}-U(\alpha_0,\beta_0)Y
+  =d\big(\tau_0(1-r)+\sigma_0 S\big)-U(\alpha_0,\beta_0)Y .
+\]
+The first pair is $(\sigma,\tau)$, with $\alpha_0=-\beta$.
+For the second use $(\sigma',0)$ where
+$\sigma'=(2b(u+\varepsilon)+1)/(b^2-l^2)$.
+Both have $\beta_0>0$.
+
+\begin{lemma}\label{control}
+For $z=2bx-B_*Y$ and all sufficiently large $m$ along the
+sequence with $x\ge1$, $d\to0$ and $Y\to\infty$, every retained allocation
+of total $0\le K\le m+1$ satisfies
+\[
+ T:=2ubx-u r-RY+\varepsilon|r-z|
+ \ \le\ \max\{0,\mathcal C(\sigma,\tau),\mathcal C(\sigma',0)\}.
+\]
+\end{lemma}
+
+\begin{proof}
+If $r\ge z$ then $T=(uB_*-R)Y-(u-\varepsilon)(r-z)\le0$.
+Suppose $g=z-r>0$. Then $T=(uB_*-R)Y+(u+\varepsilon)g$.
+Since $J_*(1+\sqrt Y)\le\varepsilon Y$ eventually, retention gives
+$r\ge2xv-(13k/v^2+2\varepsilon)Y$.
+If $v\ge l$, we have $g\le2x(b-v)$, so $v<b$ and
+$dS=x(b^2-v^2)$. It follows that $\sigma dS\ge(u+2\varepsilon)g$.
+Using $r=2bx-B_*Y-g$,
+\[
+ \mathcal C(\sigma,\tau)-T
+ \ \ge\ (R-uB_*-G)Y+\varepsilon g
+               -|\tau|d(1+B_*Y+g)\ \ge\ 0
+\]
+eventually by \eqref{slack} and $Y\to\infty$, $d\to0$.
+If $v<l$, then $\sigma'dS\ge (2b(u+\varepsilon)+1)x$.
+The variance term is at most $x$ eventually because $Y=dx$.
+Thus $\mathcal C(\sigma',0)\ge2b(u+\varepsilon)x\ge T$
+by $r\ge0$, $z\le2bx$ and $R>0$.
+\end{proof}
+
+\subsection*{Summing the totals}
+On a retained allocation $e^T\le1+e^{\mathcal C(\sigma,\tau)}
++e^{\mathcal C(\sigma',0)}$. At an exact total $K$, $T$ is constant.
+Multiply the retained count by $2^{-m-K}e^T$, enlarge the three
+nonnegative sums on the right to all allocations at this total,
+and apply Lemma~\ref{tilt}. Since
+$2^{m+K}=2\exp(m\log4-ur)$, the number retained there is at most
+\[
+ \frac{C_\delta}{\sqrt m}
+ \exp\left(m\log4-\Lambda x+(R+\delta)Y-\varepsilon|r-z|\right).
+\]
+The sum of $e^{-\varepsilon|r-z|}$ over integer $r$ is bounded
+uniformly in real $z$ by two geometric series. Multiplication by
+the label count per allocation from Lemma~\ref{uppernet} gives
+\[
+ N_m(d^2)\le C'_\delta\sqrt{m/x}\,
+          \exp\left(m\log4-\Lambda x+(R+\delta)Y\right).
+\]
+It follows that $\limsup R_m(x)/Y\le R+\delta$. Letting $R$
+decrease to $A(c,D)$ and $\delta$ to zero finishes the proof of
+\eqref{md} in this regime.
+
+\section{From the two ranges to a uniform estimate}\label{finish}
+
+Fix $B>0$. We prove $|R_m(x)|=O_B(1)$ uniformly for $1\le x$
+and $Y\le B$. Here $d\to0$ uniformly. For the lower bound take
+$D'=D+1$ and $z<\min\{0,A(c,D')\}$ in Section~5. The prices exceed
+all the fixed cutoffs for large $m$. The estimate
+$R_m(x)\ge zY-O(1)$ precedes division by $Y$ and still applies.
+
+For the upper bound dispense with the polynomial change of variable.
+Use the divisor rule on $z\in[0,Z]^m$ itself, starting at zero and
+incrementing a coordinate maximizing $z_i/(j_i+1)$ until
+\[
+ r\le2xv,\qquad K=\sum j_i,\quad Q=\sum j_i^2,\quad
+ r=m+1-K,\quad v=\min\{b,\sqrt{cQ/m}\}.
+\]
+The test fails initially and passes by $K=m+1$. The last winning
+quotient $w$ satisfies $j_iw\le z_i\le(j_i+1)w$, even through ties
+or when $z=0$. At the stop $K\ge m/2$ for large $m$, since $x=o(m)$,
+and $v\ge\sqrt{c/2}$ since $Q\ge K$. For the preceding $v'$,
+$r+1>2xv'$ and $v-v'\le\sqrt{c/m}$ by the triangle inequality.
+Rationalizing $b-v$ yields the necessary condition
+\[
+ 0\le\ell=2bx-r\le1+2\sqrt{cY}+2\sqrt{c/3}\,d(3m-Q)_+ .
+\]
+Retain passing vectors with $0\le K\le m+1$ satisfying this bound.
+
+For each vector the width mesh of Section~6, with Lipschitz
+constant one and $v$ in the compact interval $[\sqrt{c/2},b]$,
+provides $O(m/\sqrt x)$ lower mesh points $p$ with
+$0\le p\le w\le p+\rho(p)$ for some such $p$ at every $w\in[0,Z]$,
+where $\rho(p)=(p/m+(d-vp)^2)/9$. Use the intervals
+$[j_i p,(j_i+1)(p+\rho(p))]$, omitting boxes missing the cube
+and intersecting the others with it. Since $cQ\ge mv^2$, the cost
+is at most
+\[
+ (m-K)p-cQp^2+3m\rho(p)
+ \le md^2-\tfrac23\big(p+m(d-vp)^2\big).
+\]
+
+At each total $K$ the same $\ell$ applies to all retained vectors.
+For these vectors the necessary condition implies
+\[
+ e^{2u\ell}\le e^{2u+4u\sqrt{cY}}
+      \left(1+\exp(4u\sqrt{c/3}\,d(3m-Q))\right).
+\]
+Multiply by $2^{-m-K}$ and sum. Lemma~\ref{tilt}, first at zero
+and then with $\alpha=0$, $\beta=4u\sqrt{c/3}$, bounds the right
+side by $O_B(m^{-1/2})$. As $2^{m+K}=2\cdot4^m e^{-\Lambda x+u\ell}$,
+the number at that total is $O_B(4^m e^{-\Lambda x-u\ell}/\sqrt m)$.
+The sum of $e^{-u\ell}$ over the possible nonnegative translates of
+integers is at most two. The width count gives the claimed upper bound.
+
+\begin{proof}[Proof of \eqref{central}]
+If \eqref{central} fails for a fixed $\epsilon>0$, choose successively
+larger $m$ and violating $x$ with $t=1/k$ and $C=k$, $k=1,2,\ldots$.
+Then $d\to0$. The bounded-range result excludes every bounded
+subsequence of $Y$, so $Y\to\infty$. This contradicts \eqref{md},
+proved in Sections~4--7 for exactly this situation.
+\end{proof}
+
+\section{The bounded remainder on wire arcs}\label{residual}
+
+We prove \eqref{wirebound} for the fixed data of
+Section~\ref{tensor} and then \eqref{quarter}. Proposition~\ref{oper}
+transfers both estimates to the actual optima uniformly over
+fields and square trees, with the block limit taken first.
+
+The difficulty is to keep the loss bounded even when $Y$ diverges.
+The lower estimate needs a rate at which the curve approaches its cubic.
+For the upper estimate we must control both the jump in the stopping
+rule and the cost of summing over different speeds. Throughout this
+section the band in \eqref{wirebound} gives
+\[
+ d\le m^{-2/5},\qquad dY=md^3=Y^2/x\le m^{-1/5},
+ \qquad dY^2\le1.
+\]
+In particular $d(1+Y)\to0$ uniformly.
+
+\subsection*{Lower estimate with varying precision}
+
+Write $D(s)$ for the coefficient of $s^3$ in the proof of
+Proposition~\ref{arc}. Since $C(s)=c+sD(s)$, the coefficient of $s^4$
+after subtracting the cubic is $(4D(s)+C(s)^2)/(2\xi P)$.
+It is bounded above by some $C_4\ge0$ near zero.
+
+Use the construction of Section~\ref{sec-scalar} for the exact cubic
+with $\varepsilon_q=q^{-1/2}$. To justify this changing tolerance,
+recall $R=5\log q$, $H=CR^3$. The cutoff conditions hold uniformly
+for large $q$, since $500H^3+C_4R^4\le\sqrt q$ eventually and
+$e^3\le\varepsilon_q q^3$. For $0\le s\le R/q$ replacing the cubic by $h$
+costs at most $q C_4s^4\le\varepsilon_q/q^2$ in the exponent.
+Beyond the cutoff the interval mass vanishes. Thus
+\eqref{eq-scalar-mass} and \eqref{eq-scalar-cell} hold for the wire
+curve with $2\varepsilon_q$ in place of $\varepsilon$.
+
+In the grid of Section~5 use $\alpha=1$ and $b_0=ub$.
+For $q=(b_0+y)/d$, $y=j/\lfloor\sqrt m\rfloor$ and
+$0\le j<\lfloor\sqrt{m/x}\rfloor$, we have $0\le y\le1$,
+$xy^2\le4$, $yY\le2$ and $\varepsilon_qY\le1/\sqrt{b_0}$.
+Since $\mathcal R(c,D)=Ab_0^2$, the exponent in the volume
+inequality there is at least
+\[
+ m\log4-\Lambda x-\frac{xy^2}{b_0+y}
+             +\frac{Ab_0^2-4\varepsilon_q}{(b_0+y)^2}Y
+ \ \ge\ m\log4-\Lambda x+AY-O(1).
+\]
+The separated-price estimate of Section~5 still applies since
+$q\ge b_0/d\to\infty$ uniformly and $\gamma$ is unchanged.
+Summing gives $R_m(x)\ge AY-O(1)$.
+
+\subsection*{A bounded jump in the allocation}
+
+Keep $a,k,f,K,r$ from Section~6. Denote its original speed by
+$\widehat v$. Define the new stopping speed by
+\[
+ \begin{gathered}
+ T_d(j)=\frac{j^2}{1+d^2j^2},\qquad v=\min\{b,\sqrt{V/m}\},\\
+ V=(c-a)\sum_i T_d(J_i)+2aK+ma .
+ \end{gathered}
+\]
+Then $\sqrt a\le v\le\widehat v\le b$. For a sufficiently large
+fixed $J_*>0$ let $T$ count the allocations with $0\le K\le m+1$ and
+\begin{equation}\label{trimkeep}
+             r\ge 2xv-(13k/v^2)Y-J_* .
+\end{equation}
+We claim $N_m(d^2)\le J_*Tm/\sqrt x$.
+
+Set $\varepsilon=(1+Y)^{-1}$ and $F(w)=2xw-(13k/w^2+\varepsilon)Y$.
+This is increasing with $0\le F(w)\le m/2$ on $[\sqrt a,b]$ for large $m$.
+As in Lemma~\ref{uppernet}, increment a feasible failing allocation of
+largest total, testing $r\le F(v)$. The successor passes, including
+at ties and at the zero point. For $z\ge y\ge0$,
+\[
+ T_d(z)-T_d(y)=\frac{(z-y)(z+y)}{(1+d^2z^2)(1+d^2y^2)}
+              \le (z-y)/d ,
+\]
+using $2dt\le1+d^2t^2$ on each summand of the numerator.
+One increment therefore increases $v^2$ by at most
+$((c-a)/d+2a)/m\le 10c/x$. Dividing by the sum of the two speeds
+bounds the change of $v$, and both squared speeds are at least $a$.
+Thus $F(v)$ increases by at most $20c/\sqrt a+130kc/a^2$, since $Y\le x$.
+Accounting for the unit change in $r$ and $\varepsilon Y\le1$ proves
+\eqref{trimkeep} for $J_*\ge2+20c/\sqrt a+130kc/a^2$.
+The passing allocation also satisfies $r\le F(\widehat v)$.
+
+Use the price proof and width meshes of Section~6 with $\widehat v$.
+We check the dependence on $\varepsilon$ explicitly. If $w_*$ is an
+allowed cutoff there for $\varepsilon=1$, take $w_0=w_*\varepsilon$.
+All four small-width inequalities hold, the last because
+$\varepsilon(B_0+2B_0^2/\varepsilon+\varepsilon/2)\le B_0+2B_0^2+1/2$.
+The fine mesh still costs at most $C_1m/\sqrt x$. At larger widths,
+round again in the original coordinates by the new stopping rule.
+This gives a possibly different retained allocation of width at least
+$w_0/12$. Take $\sigma=\varepsilon^2\min\{w_*/24,c(w_*/24)^2/12\}$.
+The price requirement $2bd\le cw_0/96$ follows uniformly from
+$d(1+Y)\to0$. The ordinary mesh costs $O((1+Y)^2)=O(m/\sqrt x)$
+since $Y^2\le m/x$. Add the two lists separately, discard invalid
+boxes and intersect the survivors with the cube. Increasing $J_*$
+to include the sum of the mesh constants proves the claim.
+
+\subsection*{Counting all totals at once}
+
+The same modification that bounded the jump also gives
+$0\le j^2-T_d(j)\le d^2j^4$. For fixed $\alpha\le0$ and $\beta\ge0$ put
+\[
+ \omega_j=2^{-j-1}\exp\{d[\alpha(j-1)+\beta(3-T_d(j))]\},\qquad
+ W=\sum_{j=0}^{m+1}\omega_j.
+\]
+With $U=\alpha^2-10\alpha\beta+33\beta^2$ as in Section~7 and
+$M_0=3\beta-\alpha$, for all sufficiently small $d\ge0$ we have
+\begin{equation}\label{trimmass}
+ W\le\exp\{Ud^2+(M_0U+150\beta)d^3\}\le2,\qquad \omega_0,\omega_1\ge1/16 .
+\end{equation}
+Indeed the bracket in the exponent is at most $M_0$, also with
+$j^2$ in place of $T_d(j)$. For $dM_0\le1/2$, replacing $j^2$ by
+$T_d(j)$ increases the exponential by at most $2\beta d^3j^4$.
+For $z\le0$ use $e^z\le1+z+z^2/2$.
+For $0\le z\le dM_0$ the Taylor remainder after the quadratic is
+at most $e^{1/2}z^3/6$. Thus $e^z\le1+z+(1+dM_0)z^2/2$ throughout. This polynomial is nonnegative,
+so for the unmodified score we can sum the bound to infinity.
+The geometric moments $1,3,13,75$ give mean zero and second moment
+$2U$ for that score and bound the extra cost by $150\beta d^3$.
+Use $1+y\le e^y$ and continuity of the first two weights.
+
+For arbitrary real scores $g_j$ with $g_0-g_1\ge1$ and any shift $h_0$,
+\begin{equation}\label{trimanti}
+ \sum_{J\in\{0,\ldots,m+1\}^m}
+   \left(\prod_i \omega_{J_i}\right)e^{-|h_0+\sum_i g_{J_i}|/2}
+ \le C\, W^m/\sqrt m .
+\end{equation}
+To verify this, include $l$ additional independent fair draws from
+$g_0,g_1$ and use $n$ weighted draws instead of $m$. The sum, averaged
+over the fair draws, is at most
+$C' W^n/\sqrt{1+l+n/32}$ uniformly in the shift. For $n=0$ use the
+central binomial bound $4/\sqrt{1+l}$ for the largest atom.
+The distinct points are spaced by at least one, so two geometric series
+bound the sum of the exponential factor by $2/(1-e^{-1/4})$. For the induction step
+reserve weight $1/16$ at each of $0,1$ in the next draw, giving one
+additional fair draw with total weight $1/8$. The remaining weight
+only changes the shift. For $y=1+l+n/32$ use
+\[
+ \frac{W-1/8}{\sqrt y}+\frac{1/8}{\sqrt{y+1}}
+             \le \frac{W}{\sqrt{y+1/32}} .
+\]
+By weighted Cauchy--Schwarz it suffices to drop the square roots in
+all denominators. Clearing denominators then gives
+$8W(y+1)\le32y+1$ for $y\ge1$, $W\le2$. This proves the assertion
+and hence \eqref{trimanti} at $n=m$, $l=0$.
+
+We now apply \eqref{trimanti} three times. Given fixed real parameters
+$(t,\tau,H,J',F_0)$, define
+\[
+ \alpha=\tau-2aut,\quad \beta=ut(c-a),\quad
+ z=2bx+HY-J',\quad R=r+td(3cm-V).
+\]
+Require $t\ge0$, $\alpha\le0$, $\beta\ge0$ and
+\begin{equation}\label{trimvalid}
+                         U+2b\tau-uH\le A .
+\end{equation}
+Count words satisfying the two inequalities
+\begin{equation}\label{trimtests}
+               R\ge z,\qquad \tau d(1-r)+2b\tau Y\ge-F_0 .
+\end{equation}
+The logarithm of their weight product is
+$-(m+K)u+d\tau(1-r)+u(R-r)$.
+Moreover $R-z$ is a constant plus a sum of scores
+$g_j=-j-td[(c-a)T_d(j)+2aj]$ with $g_0-g_1\ge1$.
+Each word satisfying \eqref{trimtests} therefore obeys
+\[
+ 1\le \exp\{m\log4-\Lambda x+(A-U)Y+u(1+J')+F_0\}
+      \left(\prod_i \omega_{J_i}\right)e^{-|R-z|/2}.
+\]
+Indeed the logarithm is at least
+$(A-U-2b\tau+uH)Y+(u-1/2)(R-z)\ge0$.
+Sum over all words on the right. By \eqref{trimmass},
+$W^m\le\exp\{UY+O(1)\}$ since $md^3\le1$.
+Thus \eqref{trimanti} bounds the count for any one choice by
+$O(m^{-1/2})\exp(m\log4-\Lambda x+AY)$.
+Each word determines its total $K$, so this estimate covers all totals.
+
+Put $A_0=13k/b^2$, $A_1=13k/a$, $A_2=2A_1/b$.
+Let $H_f$ be $U/u$ evaluated at $t=3/b$, $\tau=0$, and set
+$L_f=H_f+A_1$. We check that every word in \eqref{trimkeep}
+satisfies \eqref{trimtests} for one of three fixed choices.
+\begin{itemize}
+\item For $v=b$ take $(0,0,-A_0,J_*,0)$. Use \eqref{trimkeep}
+and $A-uA_0=(4u+2/3)c>0$.
+\item For $0<b-v\le L_f d$ take
+\[
+ \begin{gathered}
+ t=1/b,\quad \tau=(2u-3/2)c/b<0,\quad H=-A_0,\\
+ J'=J_*+L_f^2/b+A_2L_f,\qquad F_0=-\tau(1+J_*+2L_f+A_1).
+ \end{gathered}
+\]
+Here $\alpha=-\beta=-c/(2b)$ and $U=11c/3$, giving equality in
+\eqref{trimvalid}. Since $v<b$, $d(3cm-V)=x(b^2-v^2)$.
+Adding the score correction to $2xv$ gives $2bx-x(b-v)^2/b$.
+Also $13k/v^2-A_0\le A_2(b-v)$ by factoring $b^2-v^2$.
+Both losses fit in $J'-J_*$ because $xd^2=dY\le1$.
+Thus $R\ge z$. The bound
+$r\ge2bx-(2L_f+A_1)Y-J_*$ from \eqref{trimkeep} gives the
+other inequality since $d\le1$, $dY\le1$ and $\tau<0$.
+\item For $b-v>L_f d$ take $(3/b,0,H_f,J_*,0)$.
+Now \eqref{trimvalid} reduces to $0\le A$.
+The score correction raises $2xv$ above $2bx$ by
+$x(b-v)(1+3v/b)\ge L_fY$, paying for both $A_1Y$ and $H_fY$.
+\end{itemize}
+Adding the three bounds for $T$ and multiplying by the bound
+$J_*m/\sqrt x$ on labels per allocation gives
+$N_m(d^2)\le C\sqrt{m/x}\exp(m\log4-\Lambda x+AY)$.
+This completes \eqref{wirebound}.
+
+\subsection*{Inverting at cancellation}
+
+Set $j=1$ in \eqref{budget}, $t_m=\sqrt{m\log m}$ and
+$c_*=u\rho_*/\Lambda=1/(2\sqrt A)$. For fixed real $B$ let
+$X_B=(s-\tfrac14\log\log m+B)/\Lambda$.
+Eventually $s=\tfrac12\log m+u\lfloor\rho_*t_m\rfloor$, so
+$X_B=c_*t_m+O(\log m)$. Hence $X_B\ge1$ eventually and
+$X_B^{10}/m^6=O((\log m)^5/m)\to0$.
+Since $t_m\log m/m\to0$,
+\[
+ AX_B^2/m=\tfrac14\log m+o(1),\qquad
+ \tfrac12\log X_B=\tfrac14\log m+\tfrac14\log\log m
+                         +\tfrac12\log c_*+o(1).
+\]
+By \eqref{wirebound}, $\log N_m((X_B/m)^2)-\log L_m$
+differs from $-B-\tfrac12\log c_*$ by at most $M+1$ eventually.
+Take $B_*=M+2+\tfrac12|\log c_*|$. At $B=-B_*$ the count exceeds
+$L_m$, and at $B=B_*$ it is smaller. Proposition~\ref{oper} gives
+$X_{-B_*}<m\sqrt E\le X_{B_*}$. This proves \eqref{quarter},
+including strict negativity once $\log\log m>4B_*$ in this range.
+
+\section{Scope and precedents}
+\paragraph{Tensor conversion.}
+OpenAI's spectral, geometric and selector results \cite{geometry}
+supply the comparison theory. The present problem asks for exact
+restriction in ordinary sums. Arithmetic approximation and
+correlation with common labels are studied in \cite{atg}.
+Feng \cite[Sections 12.7--12.10]{feng} studies crossed labels on a
+square, ordinary sums of opposite pairings and the failure of
+separate rank tests. A common placement controls the terms. Here
+each term may purchase all four sides. Su
+\cite[Definition 2.1 and Proposition 2.2]{su} permits different
+purchases across subexponentially many images. We keep the number
+of profiles fixed through the block limit. For fixed lists of at least two
+entries each and connected target edge union, Houlberg
+\cite[Theorem 3]{houl} finds the large-alphabet limit of exact
+asymptotic restriction rates between coherent direct sums of
+four-party wire tensors. A power of such a sum permits mixed words.
+Each term here uses one whole profile. See also Grenfell
+\cite[Theorem 10.1]{gren} on point gluing and Heddon \cite{hed}
+on direct sums on the square.
+
+Zhu, Ren and Liu \cite[Lemma 2.1 and Sections 2 and 5]{zrl}
+give the directional obstruction, the asymmetric crossing circle,
+a product relaxation and a word expansion. Their obstruction also
+explains the simultaneous test. If all profiles fail by a fixed
+margin at an arc tuple, assign each term a failing cut at the common
+placement and use the crossing-supply rank bound on that cut.
+The term estimate contradicts the margin when $\log_2 J/n$ tends to
+zero. Our sufficiency argument must group the words into the
+specified number of purchases while keeping all their prices bounded.
+For pair demands on a connected network of at most four sites
+with nonnegative prices, Xu \cite[Theorem 3.2 and Corollary 3.3]{xu}
+proves that routing along minimum-price paths attains the cut
+optimum in one shot over every field. This covers a single purchase
+on one square. For the four binary within-part demands on unit
+$K_{2,3}$, Xu \cite[Theorem 5.14]{xu} shows that an ordinary
+sum of $J$ real restrictions with entrywise error in $2^q\mathbb Z$,
+$q\ge1$, requires some resource of cost at least
+$2\sqrt{10}\,n-4\log_2 J$. Here $J$ counts terms, including
+repetitions of the same purchase.
+
+\paragraph{Finite adaptability.}
+Bertsimas and Caramanis \cite[Sections 2 and 5]{bc} formulate
+finite adaptability with polyhedral uncertainty, including two
+dominating decisions for right-hand-side uncertainty. The same
+minimax formulation is exact here. Replace each arc by its downward
+closure in the nonnegative orthant. Let $\mathcal U$ be the product of those compact sets.
+Choose $L$ decisions $q_\ell$ in the nonnegative orthant to minimize
+the largest linear price, subject to
+$\forall z\in\mathcal U\ \exists\ell:\ z\le q_\ell$. Testing the maximal points
+suffices. They are exactly the arc product. This uncertainty set is
+curved, so polyhedral conclusions do not transfer automatically.
+
+For fixed $m$, convergence as $L\to\infty$ follows from
+Kedad-Sidhoum, Medvedev and Meunier \cite[Section 2, Theorem 2.1]{kmm}.
+They correct the continuity condition in \cite[Proposition 1]{bc10}.
+The two conditions coincide here because there is no first-stage
+variable. Raising each coordinate of a demand slightly yields a
+decision feasible in a neighbourhood at arbitrarily small extra cost.
+Compactness gives a finite list. Full adaptability costs $mC_0$,
+since $s-h(s)\le0$ with equality at zero.
+
+For fixed costs and right-hand-side uncertainty,
+Bertsimas, Goyal and Sun \cite[Theorem 6.1]{bgs} give a multiplicative
+guarantee in terms of symmetry and translation of the uncertainty
+sets, with a policy count controlled by paths in an uncertainty
+network. Such a fixed-factor guarantee leaves open how many
+decisions are needed as the required ratio $1+\delta/C_0$
+tends to one while the dimension grows.
+
+The work coordinated by Alderliefste \cite[Theorem 6]{ald} gives a
+fixed-list peak-price box formula for a tagged sum on a line. Its
+Proposition 7 analyzes interval partitions near a one-dimensional
+interior bottleneck. Theorem 8 changes the exponential rate of runs
+in the block length. The question here is how many boxes a shrinking
+additive allowance buys in growing dimension, after that limit.
+The specific contribution here is the transfer to freely chosen
+purchases on a tree of squares and the matching count at endpoint
+slope two. The quadratic correction and the bounded remainder on
+wire arcs together resolve the sign at the calibrated integer
+budget. The inversion uses elementary estimates once this precision
+is available.
+
+\paragraph{Covering and entropy.}
+At one fixed multiplier the scalar problem has close precedents.
+On a finite grid let $C(I)=t-h(s)$ for an interval $I=[s,t]$.
+Take the downward closure in the nonnegative orthant of the convex
+hull of $e^{-qC(I)}{\bf1}_I$. The greatest height of a constant
+vector in this corner is the reciprocal of the minimum fractional
+cover cost with weights $e^{qC(I)}$. Indeed rescale a convex
+mixture with coverage at least that height to a fractional cover
+and conversely. Thus the maximum corner entropy formula of
+Boreland, Todorov and Winter \cite[Corollary 6.8]{btw} applies
+directly. Jitsumatsu's linear program \cite[(9)--(12)]{jitsu}
+has this form with a distortion kernel in place of the weighted
+incidences. Here misses are forbidden, and admissible intervals
+may have negative charges. The scalar inequality in
+Section~\ref{sec-scalar} retains a quantitative loss even for
+intervals close to equality. This loss allows a family of prices
+to be combined for a single hard cap on every box.
+
+Classical divisor allocation and geometric variables conditioned on
+their sum give the building blocks of the upper bound
+\cite{sch,jan}. For comparison with conditional moderate deviations
+\cite[Theorem 2.4]{gkp}, the square of a geometric variable lacks a
+positive exponential moment as in their two-sided hypothesis (6).
+The one-sided tilt avoids this. The factor $m^{-1/2}$ itself is
+classical. Under the normalized tilt the probabilities at zero and
+one stay bounded below, so the Kolmogorov--Rogozin inequality
+\cite[Theorem 1.1]{kr} at width less than one also gives that factor.
+
+Ratio and Pareto covers \cite[Section 4]{clm} control coordinatewise
+ratios. Suzuki's logarithmic shells and compositions
+\cite[Section 5]{suz} treat anchored brackets of width
+$\prod t_i-\prod s_i$. Here the signed additive cost must be met
+for each product box. A polynomial loss in a type covering estimate
+could hide the entire correction when $Y=o(\log m)$.
+Tan \cite[Theorem 1, Figure 1 and (25)]{tan} compares half-logarithmic
+terms at interior distortion and at the lossless endpoint for a discrete
+source with nonzero error allowance. Nilsson \cite[Theorems 2--3]{nil}
+obtains a Gaussian correction and a negative weighted half-logarithm
+for simultaneous fluctuating cuts at fixed accuracy on a fixed tree.
+Our cuts have flat wire spectra. The logarithm comes from counting lists
+after the block limit. The two competing terms in
+Corollary~\ref{inverse} belong to the same vanishing-cap regime.
+
+\paragraph{A scale-family analogue.}
+The polynomial factor has a classical counterpart. The weighted
+normalized maximum likelihood complexity of an exponential scale
+family is $m^m e^{-m}/\Gamma(m)$ times the integral of the weight
+against $dq/q$ \cite[Example 26, (60)--(61)]{nml}. For comparison
+take the weight $\exp[-m(qd^2+3u^2c/q)]$. Its integral is
+$2K_0(\Lambda x)$ by the standard integral for the modified Bessel
+function \cite[10.32.10]{dlmf}. Thus Stirling's formula and the
+large-argument asymptotic \cite[10.40.2]{dlmf} suggest precisely
+the factor $\sqrt{m/x}\,e^{-\Lambda x}$ for large $x$.
+The present argument must
+also achieve integer coverage with the specified coefficient of $Y$.
+
+\paragraph{Limitations.}
+The count is for a fixed curve and the tensor corollaries require
+identical squares, positive unequal demands and endpoint slope two.
+The threshold does not give a uniform finite block length as $m$ grows.
+The argument makes no assertion about arbitrary gluings, prescribed
+menus in general, approximation errors or the optimal extent of
+\eqref{wirebound}. At the critical budget the bounded error in
+\eqref{quarter} does not determine a limiting constant.
+
+\paragraph{Formal scope and contributions.}
+The Lean development proves \eqref{central} and its operational
+form as \texttt{CriticalLists.uniform} and \texttt{CriticalLists.tensor}.
+In \texttt{ArcCost.Endpoint.MD}, the theorems
+\texttt{critUniform} and \texttt{criticalCount} give \eqref{wirebound}.
+The operational minimum and sign in \eqref{quarter} are combined
+in \texttt{criticalActual}. The tensor applications use the spectral
+library \cite{geometry}. Both analytic estimates are independent of
+its results. See also \texttt{ArcCost.Counter.counterexample} for
+the split obstruction and \texttt{PhysicalReferee.actual} for the
+integer transition. The proof map records the precise hypotheses,
+including the imported results. Probability notation in the prose
+often corresponds to finite sums in the formalization.
+
+Ali Reza Motavalli initiated the investigation and specified its
+scope and verification criteria. OpenAI Codex agents developed the
+arguments, wrote the Lean proofs, performed computational checks and
+drafted the manuscript. The agent checking the consolidated
+formalization also contributed to the critical residual calculation.
+That check is not an independent review of the residual.
+The computational checks do not constitute human peer review.
+
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{0.5pt}\setlength{\parsep}{0pt}\raggedright
+\bibitem{bc}D. Bertsimas and C. Caramanis, \href{https://users.ece.utexas.edu/~cmcaram/pubs/Allerton2005Final.pdf}{\emph{The Value of Adaptability}}, Proc. 43rd Annual Allerton Conference on Communication, Control and Computing, vol. 2 (2005), 630--639.
+\bibitem{bc10}D. Bertsimas and C. Caramanis, \href{https://doi.org/10.1109/TAC.2010.2049764}{\emph{Finite Adaptability in Multistage Linear Optimization}}, IEEE Trans. Automat. Control 55 (2010), 2751--2766.
+\bibitem{bgs}D. Bertsimas, V. Goyal and X. A. Sun, \href{https://doi.org/10.1287/moor.1110.0482}{\emph{A Geometric Characterization of the Power of Finite Adaptability in Multistage Stochastic and Adaptive Optimization}}, Math. Oper. Res. 36 (2011), 24--54.
+\bibitem{kmm}S. Kedad-Sidhoum, A. Medvedev and F. Meunier, \href{https://arxiv.org/pdf/2305.05399v5}{\emph{Finite adaptability in two-stage robust optimization: asymptotic optimality and tractability}}, arXiv:2305.05399v5, 2025.
+\bibitem{feng}P. Feng, \href{https://arxiv.org/pdf/2612.21913v1}{\emph{Arithmetic Tensor Geometry and the Cost of Sharing Information}}, arXiv:2612.21913v1, 2026.
+\bibitem{kr}T. Ju\v skevi\v cius, \href{https://arxiv.org/pdf/2201.09861}{\emph{The sharp form of the Kolmogorov--Rogozin inequality and a conjecture of Leader--Radcliffe}}, arXiv:2201.09861.
+\bibitem{nil}W. Nilsson, \href{https://certxiv.org/abs/certxiv\%3A2612.00078v2}{\emph{Simultaneous tensor cuts through logarithmic order}}, certXiv 2612.00078v2, 21 December 2026.
+\bibitem{nml}A. Suzuki, K. Fukuzawa and K. Yamanishi, \href{https://arxiv.org/pdf/2409.08387}{\emph{Foundation of Calculating Normalized Maximum Likelihood for Continuous Probability Models}}, arXiv:2409.08387.
+\bibitem{dlmf}NIST, \href{https://dlmf.nist.gov/10}{\emph{Digital Library of Mathematical Functions}}, Chapter 10.
+\bibitem{btw}G. Boreland, I. G. Todorov and A. Winter, \href{https://arxiv.org/pdf/2103.14091}{\emph{Information theoretic parameters of non-commutative graphs and convex corners}}, arXiv:2103.14091.
+\bibitem{jitsu}Y. Jitsumatsu, \href{https://arxiv.org/pdf/2312.03784}{\emph{Computation of the optimal error exponent function for fixed-length lossy source coding in discrete memoryless sources}}, arXiv:2312.03784v2.
+\bibitem{gkp}F. Gamboa, T. Klein and C. Prieur, \href{https://arxiv.org/pdf/0707.1461}{\emph{Conditional large and moderate deviations for sums of discrete random variables. Combinatoric applications}}, arXiv:0707.1461.
+\bibitem{geometry}OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}, 2026. See the accompanying \href{https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/LinearAlgebra/SpectralBooks}{SpectralBooks formal library}, especially \texttt{Theorem}, \texttt{FinitePriceSpace}, \texttt{PlacementPullback}, \texttt{EveryField}, \texttt{SpectralBookTheorem}, \texttt{GroundFieldComparison}, \texttt{WireTile}, \texttt{RepeatWireTile}, \texttt{ProfileShortening}, \texttt{ProfileWireCost} and \texttt{SelectorSubrank}.
+\bibitem{atg}OpenAI, \href{https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026}{\emph{Arithmetic tensor geometry}}, December 2026, especially the theorems on modular approximation of shared labels and correlation with shared labels.
+\bibitem{zrl}Z. Zhu, J. Ren and Q. Liu, \href{https://arxiv.org/abs/2612.31998v1}{\emph{Sharp Two-Cut Trade-offs and Three-Cut Separations for Restricted Partition Rank}}, arXiv:2612.31998v1, 19 December 2026. See Lemma 2.1, Theorems 2.2 and 5.4 and Section 7.
+\bibitem{houl}A. Houlberg, \href{https://doi.org/10.5281/zenodo.25212492}{\emph{The Projective Geometry of Four-Party Wire Prices and Exact Tensor Restriction Rates}}, v1.0.0, 14 December 2026. See Theorems 1, 3 and 6--8.
+\bibitem{su}J. Su, \href{https://hexagonmath.org/pdf/2612.05443v1}{\emph{Boundary Reconstruction from Wire Costs in the Asymptotic Spectrum of Tensors}}, Hexagon 2612.05443v1, 20 December 2026. See Definition 2.1 and Proposition 2.2.
+\bibitem{bn}I. D. Berg and I. G. Nikolaev, \href{https://doi.org/10.1007/s10711-008-9243-3}{\emph{Quasilinearization and curvature of Aleksandrov spaces}}, Geom. Dedicata 133 (2008), 195--218.
+\bibitem{hed}C. Heddon, \href{https://hexagonmath.org/2612.02431v1}{\emph{Exact Direct-Sum Defects of the Planar Cut-Rank Integral on the Unit Square}}, Hexagon 2612.02431v1, 15 December 2026.
+\bibitem{sch}U. Schwingenschl\"ogl, \href{https://d-nb.info/981120717/34}{\emph{Average and Asymptotic Properties of Apportionment Methods for Proportional Representation}, Augsburg, 2005}, Section 2, Lemma 2.1, Theorem 2.5 and Remark 2.3.
+\bibitem{clm}S. Compton, G. Lugosi, J. Mourtada, J. Qian and N. Zhivotovskiy, \href{https://arxiv.org/html/2602.16142v2}{\emph{Ratio Covers of Convex Sets and Optimal Mixture Density Estimation}, Section 4}, 2026.
+\bibitem{ald}F. Alderliefste (coordinator), \href{https://hexagonmath.org/pdf/2612.04945v1}{\emph{Layered weighted automata attain the minimum wire cost in arithmetic tensor geometry on a line}}, Hexagon 2612.04945v1, 20 December 2026.
+\bibitem{jan}S. Janson, \href{https://arxiv.org/abs/1112.0510}{\emph{Simply generated trees, conditioned Galton--Watson trees, random allocations and condensation}}, Probability Surveys 9 (2012), 103--252, Example 11.2.
+\bibitem{tan}V. Y. F. Tan, \href{https://arxiv.org/abs/2611.13573}{\emph{Third-Order Asymptotics for Fixed-Length Lossy Compression of Discrete Memoryless Sources}}, arXiv:2611.13573, 2026.
+\bibitem{suz}K. Suzuki, \href{https://arxiv.org/abs/2608.00899v3}{\emph{Asymptotically optimal bracketing covers for anchored boxes with applications to star discrepancy}}, arXiv:2608.00899v3, 2026. See Sections 3 and 5.
+\bibitem{xu}Y. Xu, \href{https://certxiv.org/abs/certxiv\%3A2612.00137v2}{\emph{Beyond Cut Bounds for Tensor Conversion on Networks: A Sharp Five-Site Separation and Stability under Divisible Errors}}, certXiv 2612.00137v2, 21 December 2026.
+\bibitem{gren}M. Grenfell, \href{https://hexagonmath.org/pdf/2612.03435v1}{\emph{Shared-label prices in the asymptotic spectrum of tensors}}, Hexagon 2612.03435v1, 2026.
+\end{thebibliography}
+\end{document}

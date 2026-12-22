@@ -1,0 +1,14 @@
+Mathlib
+OAI.Geometry.HyperbolicGroups.CATZero
+OAI.LinearAlgebra.SpectralBooks.BookComparison
+OAI.LinearAlgebra.SpectralBooks.EveryField
+OAI.LinearAlgebra.SpectralBooks.FinitePriceSpace
+OAI.LinearAlgebra.SpectralBooks.GroundFieldComparison
+OAI.LinearAlgebra.SpectralBooks.PlacementPullback
+OAI.LinearAlgebra.SpectralBooks.SelectorSubrank
+OAI.LinearAlgebra.SpectralBooks.SpectralBookTheorem
+OAI.LinearAlgebra.SpectralBooks.SpectralPlacementPrices.ShortenPrice
+OAI.LinearAlgebra.SpectralBooks.StrassenRank
+OAI.LinearAlgebra.SpectralBooks.Theorem
+OAI.LinearAlgebra.SpectralBooks.WireTile
+OAI.LinearAlgebra.SpectralBooks.WireWidthClass

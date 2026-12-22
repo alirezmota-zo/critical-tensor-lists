@@ -1,0 +1,14 @@
+import CritTensor
+open Real Filter Topology
+namespace ArcCost.Endpoint.MD
+-- Mutation expected to be rejected. Replace the signed correction by its opposite.
+example (p : Physical) {a b : ℕ} (H : p.Match a b) (hk : p.κ = 2) :
+    ∃ C : ℝ, 0 < C ∧ ∀ᶠ m : ℕ in atTop,
+      let r := rate6 p.c6*(m*sqrt (p.E6 a b (scaled p 1) m)) - loss6 (scaled p 1) m
+      |r - log (log m)/4| ≤ C ∧ r < 0 := criticalResidual p H hk
+-- Mutation expected to be rejected. Remove the slope assumption.
+example (p : Physical) :
+    ∃ C : ℝ, 0 < C ∧ ∀ᶠ m : ℕ in atTop, ∀ x : ℝ, 1 ≤ x → x^5 ≤ (m:ℝ)^3 →
+      |Wide.err p.Z p.h p.c6 m x - coeff p.c6 (physicalD p)*(x^2/m)| ≤ C :=
+    critUniform p
+end ArcCost.Endpoint.MD

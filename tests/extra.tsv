@@ -1,0 +1,15 @@
+Equiv.piEquivPiSubtypeProd_apply	Mathlib.Logic.Equiv.Prod
+OAI.LinearAlgebra.SpectralBooks.Crossing.Wire.cutMatrix_rank_basisTensor	OAI.LinearAlgebra.SpectralBooks.WireCutRank
+OAI.LinearAlgebra.SpectralBooks.Crossing.Wire.cutMatrix_rank_basisTensor._simp_1_2	OAI.LinearAlgebra.SpectralBooks.WireCutRank
+OAI.LinearAlgebra.SpectralBooks.Crossing.Wire.cutMatrix_rank_basisTensor._simp_1_3	OAI.LinearAlgebra.SpectralBooks.WireCutRank
+OAI.LinearAlgebra.SpectralBooks.Crossing.Wire.cutSpectrum_raw	OAI.LinearAlgebra.SpectralBooks.WireCutRank
+OAI.LinearAlgebra.SpectralBooks.Crossing.cutMatrix_rank_basisTensor_le	OAI.LinearAlgebra.SpectralBooks.WireCutRank
+OAI.LinearAlgebra.SpectralBooks.Crossing.cutMatrix_rank_basisTensor_le._simp_1_2	OAI.LinearAlgebra.SpectralBooks.WireCutRank
+OAI.LinearAlgebra.SpectralBooks.Crossing.cutMatrix_rank_basisTensor_le._simp_1_3	OAI.LinearAlgebra.SpectralBooks.WireCutRank
+OAI.LinearAlgebra.SpectralBooks.SiteTensor.cutSpectrum_ofRaw	OAI.LinearAlgebra.SpectralBooks.CutSpectrum
+Set.union_univ	Mathlib.Data.Set.Basic
+_private.OAI.LinearAlgebra.SpectralBooks.WireCutRank.0.OAI.LinearAlgebra.SpectralBooks.Crossing.Wire.sideTerm	OAI.LinearAlgebra.SpectralBooks.WireCutRank
+_private.OAI.LinearAlgebra.SpectralBooks.WireCutRank.0.OAI.LinearAlgebra.SpectralBooks.Crossing.Wire.sideTerm_injective	OAI.LinearAlgebra.SpectralBooks.WireCutRank
+_private.OAI.LinearAlgebra.SpectralBooks.WireCutRank.0.OAI.LinearAlgebra.SpectralBooks.Crossing.Wire.side_card_le_one	OAI.LinearAlgebra.SpectralBooks.WireCutRank
+pow_dite	Mathlib.Algebra.Group.Basic
+pow_ite	Mathlib.Algebra.Group.Basic

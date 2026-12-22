@@ -1,0 +1,44 @@
+@OAI.LinearAlgebra.SpectralBooks.Crossing.Wire.cutSpectrum_raw : ∀ {I : Type u_1} {K : Type u_2} [inst : Fintype I]
+  [inst_1 : Field K] (s : I → Prop) [inst_2 : DecidablePred s] (e : OAI.LinearAlgebra.SpectralBooks.Crossing.Wire I)
+  [inst_3 : Nonempty I] [inst_4 : Nonempty { i // s i }] [inst_5 : Nonempty { i // ¬s i }],
+  ↑(OAI.LinearAlgebra.SpectralBooks.SiteTensor.cutSpectrum s K)
+      (OAI.LinearAlgebra.SpectralBooks.SiteTensor.ofRaw (OAI.LinearAlgebra.SpectralBooks.Crossing.Wire.raw K e)) =
+    if s e.left ↔ s e.right then 1 else 2 ^ e.width
+'OAI.LinearAlgebra.SpectralBooks.Crossing.Wire.cutSpectrum_raw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OAI.LinearAlgebra.SpectralBooks.Crossing.Wire.cutMatrix_rank_basisTensor : ∀ {I : Type u_1} {K : Type u_2}
+  [inst : Fintype I] [inst_1 : Field K] (s : I → Prop) [inst_2 : DecidablePred s]
+  (e : OAI.LinearAlgebra.SpectralBooks.Crossing.Wire I),
+  (OAI.LinearAlgebra.SpectralBooks.Crossing.cutMatrix s
+        (OAI.LinearAlgebra.SpectralBooks.Crossing.basisTensor e.basisTerm)).rank =
+    if s e.left ↔ s e.right then 1 else 2 ^ e.width
+'OAI.LinearAlgebra.SpectralBooks.Crossing.Wire.cutMatrix_rank_basisTensor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OAI.LinearAlgebra.SpectralBooks.Crossing.cutMatrix_rank_basisTensor_le : ∀ {I : Type u_1} {K : Type u_2}
+  [inst : Fintype I] [inst_1 : Field K] (s : I → Prop) [inst_2 : DecidablePred s] {A : I → Type u_3}
+  [inst_3 : (i : I) → Fintype (A i)] {L : Type u_4} [inst_4 : Fintype L] (term : L → (i : I) → A i),
+  (OAI.LinearAlgebra.SpectralBooks.Crossing.cutMatrix s
+        (OAI.LinearAlgebra.SpectralBooks.Crossing.basisTensor term)).rank ≤
+    Fintype.card L
+'OAI.LinearAlgebra.SpectralBooks.Crossing.cutMatrix_rank_basisTensor_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OAI.LinearAlgebra.SpectralBooks.SiteTensor.cutSpectrum_ofRaw : ∀ {I : Type u_2} (s : I → Prop) [inst : DecidablePred s]
+  [inst_1 : Fintype I] (K : Type u_3) [inst_2 : Field K] [inst_3 : Nonempty I] [inst_4 : Nonempty { i // s i }]
+  [inst_5 : Nonempty { i // ¬s i }] (X : OAI.LinearAlgebra.SpectralBooks.SiteTensor.Raw I K),
+  ↑(OAI.LinearAlgebra.SpectralBooks.SiteTensor.cutSpectrum s K) (OAI.LinearAlgebra.SpectralBooks.SiteTensor.ofRaw X) =
+    ↑(OAI.LinearAlgebra.SpectralBooks.Crossing.cutMatrix s X.coeff).rank
+'OAI.LinearAlgebra.SpectralBooks.SiteTensor.cutSpectrum_ofRaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OAI.LinearAlgebra.SpectralBooks.SiteTensor.ordinary_sum_value_le : ∀ {I : Type u_2} {K : Type u_3} [inst : Fintype I]
+  [inst_1 : Nonempty I] [inst_2 : Field K] {A : I → Type u_1} [inst_3 : (i : I) → Fintype (A i)]
+  (φ : ↑(OAI.LinearAlgebra.SpectralBooks.normalizedSpectrum fun x1 x2 => x1 ≤ x2)) {J : Type u_4} [inst_4 : Fintype J]
+  (T : J → ((i : I) → A i) → K),
+  OAI.LinearAlgebra.SpectralBooks.SiteTensor.coeffValue φ (∑ j, T j) ≤
+    ∑ j, OAI.LinearAlgebra.SpectralBooks.SiteTensor.coeffValue φ (T j)
+'OAI.LinearAlgebra.SpectralBooks.SiteTensor.ordinary_sum_value_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

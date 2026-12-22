@@ -1,0 +1,6 @@
+imported modules 18697, local constants 1946
+AXIOM Init.Core propext
+AXIOM Init.Prelude Quot.sound
+AXIOM Init.Prelude Classical.choice
+1942 project entries 1489 local theorems 129707 total theorems 8933 modules 8427734 dependencies
+closure 174820, skipped 0

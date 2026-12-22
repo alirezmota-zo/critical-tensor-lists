@@ -1,0 +1,3 @@
+base 14 modules plus imports, none of the 145 added modules
+1942 new declarations absent from base. All 2434 direct external dependencies present.
+PASS all local declarations replayed over pinned external libraries

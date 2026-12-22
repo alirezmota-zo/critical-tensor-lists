@@ -1,0 +1,14 @@
+project	url	revision
+lean4	https://github.com/leanprover/lean4	5045d0056413266e57c625dcd7c365b10e377c52
+OAI	https://github.com/openai/math	25d68c071b4859f800ddbe07a3d51f37830104d2
+mathlib	https://github.com/leanprover-community/mathlib4.git	d13f23b723b8a846827a245b89c10fc7d3f11612
+lemmata	https://github.com/ZIB-IOL/lemmata.git	a2dd430f283febd755a6ee6932d0b0fdabfb330c
+«fixed-point-theorems»	https://github.com/harfe/fixed-point-theorems-lean4.git	770940ddf9878cf61952ed53d910b92bca841838
+plausible	https://github.com/leanprover-community/plausible	118aa17ee84656b8bd727fef7c458ee8c833385c
+LeanSearchClient	https://github.com/leanprover-community/LeanSearchClient	ddf04cf3949fa556442341e87d47f9f6e6074707
+importGraph	https://github.com/leanprover-community/import-graph	e928b72544873815af278d38681b31c0293588e3
+proofwidgets	https://github.com/leanprover-community/ProofWidgets4	106ff4fafc74ef4ac99d81dbf3ab399118f497a5
+aesop	https://github.com/leanprover-community/aesop	355695d523e41d0554926416cba2a2b3544fbbc9
+Qq	https://github.com/leanprover-community/quote4	6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259
+batteries	https://github.com/leanprover-community/batteries	f2effa3d803fda822b1f97b806c47cf2adfbcbc2
+Cli	https://github.com/leanprover/lean4-cli	e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204
