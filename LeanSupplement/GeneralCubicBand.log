@@ -1,0 +1,2 @@
+'ArcCost.Endpoint.MD.Refined.reserveGeneral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.MD.Refined.thinGeneral' depends on axioms: [propext, Classical.choice, Quot.sound]

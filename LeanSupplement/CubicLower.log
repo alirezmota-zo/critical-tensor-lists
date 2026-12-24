@@ -1,0 +1,2 @@
+'ArcCost.Endpoint.MD.physicalTrialCubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.MD.critLowerCubic' depends on axioms: [propext, Classical.choice, Quot.sound]

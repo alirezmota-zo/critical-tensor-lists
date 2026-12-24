@@ -1,0 +1,85 @@
+claim	closure	OAI	Mathlib	axioms	required links
+ArcCost.Endpoint.Wide.stoppedCover	14510	0	9254	Classical.choice,Quot.sound,propext	
+ArcCost.Endpoint.Wide.pointTilt	14580	0	9021	Classical.choice,Quot.sound,propext	
+ArcCost.Endpoint.Wide.shells	16176	0	10873	Classical.choice,Quot.sound,propext	
+ArcCost.Endpoint.Wide.shiftedUpper	17629	0	11908	Classical.choice,Quot.sound,propext	
+ArcCost.Endpoint.Wide.window	34144	0	27346	Classical.choice,Quot.sound,propext	ArcCost.Endpoint.Wide.pointTilt,ArcCost.Endpoint.Wide.stoppedCover,ArcCost.Endpoint.Wide.shells,R6Audit.lowerRetained
+ArcCost.Endpoint.Wide.squareWindow	15881	0	10616	Classical.choice,Quot.sound,propext	
+ArcCost.Endpoint.Wide.witnessLaw	34150	0	27348	Classical.choice,Quot.sound,propext	
+ArcCost.Endpoint.Wide.witnessDrop	17633	0	11908	Classical.choice,Quot.sound,propext	
+ArcCost.Endpoint.Wide.sharpness	17638	0	11911	Classical.choice,Quot.sound,propext	ArcCost.Endpoint.Wide.witnessDrop,ArcCost.Endpoint.Wide.shiftedUpper
+ArcCost.Endpoint.Wide.physical	34223	0	27377	Classical.choice,Quot.sound,propext	ArcCost.Endpoint.Wide.combine,R6Audit.lowerRetained,ArcCost.Endpoint.Wide.pointTilt
+ArcCost.Endpoint.Wide.inverse	34472	0	27567	Classical.choice,Quot.sound,propext	
+ArcCost.Endpoint.Wide.boundedInverse	34473	0	27567	Classical.choice,Quot.sound,propext	
+ArcCost.Endpoint.Wide.logSlope	34476	0	27569	Classical.choice,Quot.sound,propext	ArcCost.Endpoint.Wide.physical
+ArcCost.Endpoint.Wide.tensorCount	173058	76669	83552	Classical.choice,Quot.sound,propext	ArcCost.Endpoint.Physical.tensorSizes_eq,ArcCost.Endpoint.Wide.physical
+ArcCost.Endpoint.Wide.operational	173083	76669	83553	Classical.choice,Quot.sound,propext	ArcCost.Endpoint.Wide.inverse,ArcCost.Endpoint.Wide.physical,ArcCost.Endpoint.Physical.implementation6
+R6Audit.clipSizes	6894	0	2875	Classical.choice,Quot.sound,propext	
+R6Audit.printedScalar	16059	0	10783	Classical.choice,Quot.sound,propext	
+R6Audit.lowerRetained	33626	0	27009	Classical.choice,Quot.sound,propext	
+R6Audit.oneNonzero	16917	182	11377	Classical.choice,Quot.sound,propext	
+R6Audit.operationalLogLog	173045	76669	83558	Classical.choice,Quot.sound,propext	ArcCost.Endpoint.Physical.implementation6,ArcCost.Endpoint.Physical.logLog6
+R6Audit.deepCounts	34201	0	27463	Classical.choice,Quot.sound,propext	
+R6Audit.rateDeep	34391	0	27542	Classical.choice,Quot.sound,propext	
+ArcCost.Endpoint.Physical.bounded6	34414	0	27550	Classical.choice,Quot.sound,propext	
+ArcCost.Endpoint.Physical.surplus6	34380	0	27538	Classical.choice,Quot.sound,propext	
+ArcCost.Endpoint.Physical.critical6	34359	0	27539	Classical.choice,Quot.sound,propext	
+ArcCost.Endpoint.Physical.polynomial6	34363	0	27540	Classical.choice,Quot.sound,propext	
+ArcCost.Endpoint.Physical.implementation6	172701	76669	83427	Classical.choice,Quot.sound,propext	
+ArcCost.Endpoint.Physical.tensorSizes_eq	172699	76669	83427	Classical.choice,Quot.sound,propext	
+ArcCost.Endpoint.Physical.exactPower6	34364	0	27540	Classical.choice,Quot.sound,propext	
+ArcCost.Endpoint.tiny6	34190	0	27454	Classical.choice,Quot.sound,propext	
+IndependentR4.critical34	34379	0	27542	Classical.choice,Quot.sound,propext	
+ArcCost.Endpoint.MD.law	39203	0	31824	Classical.choice,Quot.sound,propext	ArcCost.Endpoint.MD.lowerBound,ArcCost.Endpoint.MD.scalar,ArcCost.Endpoint.MD.upperNet,ArcCost.Endpoint.MD.upperBound,ArcCost.Endpoint.MD.pointTilt,ArcCost.Endpoint.MD.sumBound,ArcCost.Endpoint.MD.nearOptimal,ArcCost.Endpoint.MD.pressureGrid,ArcCost.Endpoint.MD.dense,ArcCost.Endpoint.MD.Fit.admissible
+ArcCost.Endpoint.MD.physical	39277	0	31838	Classical.choice,Quot.sound,propext	ArcCost.Endpoint.MD.arcData,ArcCost.Endpoint.MD.law
+ArcCost.Endpoint.MD.sharp	39281	0	31840	Classical.choice,Quot.sound,propext	ArcCost.Endpoint.MD.physical,ArcCost.Endpoint.MD.positive
+ArcCost.Endpoint.MD.tensorCount	173331	76669	83566	Classical.choice,Quot.sound,propext	ArcCost.Endpoint.MD.law,ArcCost.Endpoint.Physical.tensorSizes_eq
+ArcCost.Endpoint.MD.operational	173358	76669	83567	Classical.choice,Quot.sound,propext	ArcCost.Endpoint.MD.law,ArcCost.Endpoint.Physical.implementation6,ArcCost.Endpoint.MD.inversion
+ArcCost.Endpoint.MD.inverse	39540	0	31986	Classical.choice,Quot.sound,propext	ArcCost.Endpoint.MD.physical,ArcCost.Endpoint.MD.inversion,ArcCost.Endpoint.Physical.invert6
+ArcCost.Endpoint.MD.transition	39542	0	31986	Classical.choice,Quot.sound,propext	ArcCost.Endpoint.MD.physical,ArcCost.Endpoint.MD.crossover,ArcCost.Endpoint.Physical.invert6
+ArcCost.Endpoint.MD.example34	39292	0	31838	Classical.choice,Quot.sound,propext	ArcCost.Endpoint.MD.physical,ArcCost.Endpoint.MD.coeff34
+ArcCost.Endpoint.MD.universal	39583	0	32004	Classical.choice,Quot.sound,propext	ArcCost.Endpoint.MD.transition,ArcCost.Endpoint.MD.budgetData,ArcCost.Endpoint.MD.budgetRatio
+ArcCost.Endpoint.MD.cancelled	39584	0	32004	Classical.choice,Quot.sound,propext	ArcCost.Endpoint.MD.universal
+ArcCost.Endpoint.MD.signs	39584	0	32004	Classical.choice,Quot.sound,propext	ArcCost.Endpoint.MD.universal
+ArcCost.Endpoint.MD.scalar	17226	0	11768	Classical.choice,Quot.sound,propext	
+ArcCost.Endpoint.MD.upperNet	27122	0	20723	Classical.choice,Quot.sound,propext	
+ArcCost.Endpoint.MD.pointTilt	14640	0	9076	Classical.choice,Quot.sound,propext	
+ArcCost.Endpoint.MD.sumBound	17259	0	11606	Classical.choice,Quot.sound,propext	
+ArcCost.Endpoint.MD.upperBound	17485	0	11737	Classical.choice,Quot.sound,propext	
+ArcCost.Endpoint.MD.lowerBound	33600	0	26970	Classical.choice,Quot.sound,propext	
+ArcCost.Endpoint.MD.arcData	11565	0	6906	Classical.choice,Quot.sound,propext	
+ArcCost.Endpoint.MD.budgetData	16635	0	11343	Classical.choice,Quot.sound,propext	
+ArcCost.Endpoint.MD.physicalD_ratio	7293	0	3412	Classical.choice,Quot.sound,propext	
+ArcCost.Endpoint.MD.coeff34	15897	0	10618	Classical.choice,Quot.sound,propext	
+CriticalLists.tail	16659	0	11363	Classical.choice,Quot.sound,propext	
+CriticalLists.uniform	39421	0	31877	Classical.choice,Quot.sound,propext	CriticalLists.tail,ArcCost.Endpoint.Wide.window,ArcCost.Endpoint.MD.law
+CriticalLists.tensor	173499	76669	83568	Classical.choice,Quot.sound,propext	CriticalLists.uniform,ArcCost.Endpoint.Physical.tensorSizes_eq,R6Audit.clipSizes
+ArcCost.Counter.counterexample	172681	76680	83431	Classical.choice,Quot.sound,propext	ArcCost.operational,ArcCost.Counter.impossible,ArcCost.Counter.no_slow,ArcCost.Counter.term_bound,ArcCost.Counter.covers,ArcCost.Counter.cost
+ArcCost.Counter.scheme_iff_maps	5354	29	1448	Classical.choice,Quot.sound,propext	
+ArcCost.Counter.maps_bound	28196	225	21738	Classical.choice,Quot.sound,propext	ArcCost.Counter.scheme_iff_maps,ArcCost.Counter.term_bound
+ArcCost.Counter.term_bound	28193	225	21738	Classical.choice,Quot.sound,propext	ArcCost.Counter.sum_cut,ArcCost.Counter.target_cut,ArcCost.Counter.source_cut
+ArcCost.Counter.no_single	31001	225	24487	Classical.choice,Quot.sound,propext	
+PhysicalReferee.clippedCount	39280	0	31838	Classical.choice,Quot.sound,propext	R6Audit.clipSizes,ArcCost.Endpoint.MD.physical
+PhysicalReferee.calibration	26864	0	20588	Classical.choice,Quot.sound,propext	ArcCost.Endpoint.MD.physicalD_ratio
+PhysicalReferee.actual	173386	76669	83568	Classical.choice,Quot.sound,propext	ArcCost.Endpoint.MD.universal,ArcCost.Endpoint.MD.signs,ArcCost.Endpoint.Physical.implementation6
+PhysicalReferee.recenter	16557	0	11270	Classical.choice,Quot.sound,propext	ArcCost.Endpoint.MD.budgetLog
+ArcCost.operational	172633	76669	83425	Classical.choice,Quot.sound,propext	
+ArcCost.Endpoint.Physical.attainmentAndThreshold	172702	76669	83427	Classical.choice,Quot.sound,propext	
+ArcCost.Endpoint.MD.positive	26857	0	20587	Classical.choice,Quot.sound,propext	
+ArcCost.Endpoint.MD.critLower	38716	0	31578	Classical.choice,Quot.sound,propext	ArcCost.Endpoint.MD.CritLow.physicalTrial,ArcCost.Endpoint.MD.CritLow.varyingGrid,ArcCost.Endpoint.MD.CritLow.sharpTrial,ArcCost.Endpoint.MD.dense
+ArcCost.Endpoint.MD.critCover	27244	0	20771	Classical.choice,Quot.sound,propext	ArcCost.Endpoint.MD.trimmedNet,ArcCost.Endpoint.MD.GridParams.trimCross,ArcCost.Endpoint.MD.GridParams.trimBuild,ArcCost.Endpoint.MD.trimRise
+ArcCost.Endpoint.MD.critUpper	27645	0	20995	Classical.choice,Quot.sound,propext	ArcCost.Endpoint.MD.critCover,ArcCost.Endpoint.MD.critAnti,ArcCost.Endpoint.MD.critPush,ArcCost.Endpoint.MD.Refined.threeKernels,ArcCost.Endpoint.MD.Refined.acceptsOne,ArcCost.Endpoint.MD.Refined.Tip.kernelBound
+ArcCost.Endpoint.MD.critUniform	39173	0	31720	Classical.choice,Quot.sound,propext	ArcCost.Endpoint.MD.critLower,ArcCost.Endpoint.MD.critUpper
+ArcCost.Endpoint.MD.critInvert	38893	0	31659	Classical.choice,Quot.sound,propext	
+ArcCost.Endpoint.MD.criticalResidual	39341	0	31792	Classical.choice,Quot.sound,propext	ArcCost.Endpoint.MD.critInvert,ArcCost.Endpoint.MD.critLower,ArcCost.Endpoint.MD.critUpper,ArcCost.Endpoint.Physical.invert6
+ArcCost.Endpoint.MD.criticalActual	173326	76669	83456	Classical.choice,Quot.sound,propext	ArcCost.Endpoint.MD.criticalResidual,ArcCost.Endpoint.Physical.implementation6
+ArcCost.Endpoint.MD.criticalCount	173253	76669	83454	Classical.choice,Quot.sound,propext	ArcCost.Endpoint.MD.critUniform,ArcCost.Endpoint.Physical.tensorSizes_eq
+ArcCost.Endpoint.MD.critical34	39354	0	31794	Classical.choice,Quot.sound,propext	ArcCost.Endpoint.MD.criticalResidual
+ArcCost.Endpoint.MD.critAnti	14125	0	8709	Classical.choice,Quot.sound,propext	
+ArcCost.Endpoint.MD.critPush	16008	0	10714	Classical.choice,Quot.sound,propext	
+ArcCost.Endpoint.MD.CritLow.physicalTrial	17421	0	11905	Classical.choice,Quot.sound,propext	
+ArcCost.Endpoint.MD.GridParams.trimCross	16345	0	10993	Classical.choice,Quot.sound,propext	
+ArcCost.Endpoint.MD.Refined.Tip.kernelBound	16817	0	11300	Classical.choice,Quot.sound,propext	
+ArcCost.Endpoint.MD.Refined.threeKernels	27294	0	20875	Classical.choice,Quot.sound,propext	
+ArcCost.Endpoint.MD.Refined.acceptsOne	26911	0	20613	Classical.choice,Quot.sound,propext	
+ArcCost.Endpoint.MD.CritInv.probeSpec	27906	0	21414	Classical.choice,Quot.sound,propext	

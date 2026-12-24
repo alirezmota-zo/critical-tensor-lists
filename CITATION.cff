@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this preprint, please cite the versioned GitHub release."
+title: "Critical list sizes for exact tensor conversion on trees of squares"
+authors:
+  - family-names: Motavalli
+    given-names: Ali Reza
+version: 2.0.0
+date-released: 2026-12-24
+repository-code: "https://github.com/alirezmota-zo/critical-tensor-lists"
+url: "https://github.com/alirezmota-zo/critical-tensor-lists/releases/tag/v2.0.0"
+license: CC-BY-4.0
+abstract: "Sharp bounded-remainder cubic-window integer list-size estimates and exact budget inversion for tensor conversion on trees of squares, with explicit coefficients and formalized bounds."
+preferred-citation:
+  type: article
+  title: "Critical list sizes for exact tensor conversion on trees of squares"
+  authors:
+    - family-names: Motavalli
+      given-names: Ali Reza
+  year: 2026
+  url: "https://github.com/alirezmota-zo/critical-tensor-lists/releases/tag/v2.0.0"
+  notes: "Unrefereed preprint, proposed v2.0.0."

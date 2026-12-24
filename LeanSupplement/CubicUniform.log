@@ -1,0 +1,2 @@
+'ArcCost.Endpoint.MD.critUniformSmallCubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.MD.criticalCountSmallCubic' depends on axioms: [propext, Classical.choice, Quot.sound]

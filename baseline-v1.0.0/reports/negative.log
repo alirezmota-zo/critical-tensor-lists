@@ -1,0 +1,27 @@
+<stdin>:8:41: error: Type mismatch
+  criticalResidual p H hk
+has type
+  ∃ C,
+    0 < C ∧
+      ∀ᶠ (m : ℕ) in atTop,
+        have r := rate6 p.c6 * (↑m * √(p.E6 a b (scaled p 1) m)) - loss6 (scaled p 1) m;
+        |r + log (log ↑m) / 4| ≤ C ∧ r < 0
+but is expected to have type
+  ∃ C,
+    0 < C ∧
+      ∀ᶠ (m : ℕ) in atTop,
+        let r := rate6 p.c6 * (↑m * √(p.E6 a b (scaled p 1) m)) - loss6 (scaled p 1) m;
+        |r - log (log ↑m) / 4| ≤ C ∧ r < 0
+<stdin>:13:4: error: Type mismatch
+  critUniform p
+has type
+  p.κ = 2 →
+    ∃ C,
+      0 < C ∧
+        ∀ᶠ (m : ℕ) in atTop,
+          ∀ (x : ℝ), 1 ≤ x → x ^ 5 ≤ ↑m ^ 3 → |Wide.err p.Z p.h p.c6 m x - coeff p.c6 (physicalD p) * (x ^ 2 / ↑m)| ≤ C
+but is expected to have type
+  ∃ C,
+    0 < C ∧
+      ∀ᶠ (m : ℕ) in atTop,
+        ∀ (x : ℝ), 1 ≤ x → x ^ 5 ≤ ↑m ^ 3 → |Wide.err p.Z p.h p.c6 m x - coeff p.c6 (physicalD p) * (x ^ 2 / ↑m)| ≤ C

@@ -1,0 +1,1 @@
+'ArcCost.Endpoint.MD.Refined.acceptsCubic' depends on axioms: [propext, Classical.choice, Quot.sound]

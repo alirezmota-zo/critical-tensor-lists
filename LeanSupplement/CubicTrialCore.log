@@ -1,0 +1,3 @@
+'ArcCost.Endpoint.MD.PhysScalar.exp_square_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.MD.PhysScalar.powerG_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.MD.PhysScalar.PowerReady.gap' depends on axioms: [propext, Classical.choice, Quot.sound]

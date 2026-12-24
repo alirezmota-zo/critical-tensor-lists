@@ -21,7 +21,7 @@ pdfauthor={Ali Reza Motavalli},pdfkeywords={CAT(0), tensor restriction, covering
 \newcommand{\cst}{\mathcal C}
 \title{Critical list sizes for exact tensor conversion\\on trees of squares}
 \author{Ali Reza Motavalli}
-\date{23 December 2026\\[4pt]\small Version 1.0.0}
+\date{\strut\\[4pt]\small\strut}
 \newcommand{\arc}{\mathcal A}
 \newcommand{\DD}{\mathcal D}
 \newcommand{\cost}{\operatorname{cost}}
@@ -40,10 +40,9 @@ For fixed wire data at endpoint slope two, the minimum list size
 at excess price $(x/m)^2$ per square satisfies
 \[
  \log N_m=m\log4+\tfrac12\log(m/x)-\Lambda x+A x^2/m+O(1)
-                 \qquad(1\le x\le m^{3/5})
+                 \qquad(1\le x\le K m^{2/3})
 \]
-uniformly, with explicit $\Lambda,A>0$. A related estimate holds
-on a wider range for abstract curves. The proof combines shifted
+uniformly for fixed $K>0$, with explicit $\Lambda,A>0$. The same bounded estimate holds for abstract curves with a local quartic upper bound; a weaker remainder holds uniformly on a wider range. The proof combines shifted
 interval tests with a rounded allocation whose stopping rule
 controls large coordinates. As the list is shortened from $4^m$,
 the centered price residual changes sign. At the calibrated integer
@@ -100,14 +99,17 @@ sufficiently large $m$ and all real $1\le x\le tm$,
 \begin{equation}\label{central}
                      |R_m(x)-A Y|\le C+\epsilon Y .
 \end{equation}
-For the wire arcs of Section~\ref{tensor}, with $c,D$ as in
-Propositions~\ref{oper} and~\ref{arc}, there is $M>0$ such that
-for all sufficiently large $m$,
+If in addition $h(s)\le 2s+cs^2+Ds^3+C_4s^4$ near zero for
+some $C_4\ge0$, then for every fixed $K_0>0$ there is $M_{K_0}>0$
+such that for all sufficiently large $m$,
 \begin{equation}\label{wirebound}
-          |R_m(x)-AY|\le M \qquad (1\le x,\ x^5\le m^3).
+ |R_m(x)-AY|\le M_{K_0}\qquad(1\le x\le K_0m^{2/3}).
 \end{equation}
-In this case $N_m$ is also the least feasible list size for exact
-tensor conversion, over every field and every tree as specified there.
+The least box count in \eqref{wirebound} is positive and attained.
+The wire arcs of Section~\ref{tensor} satisfy this quartic hypothesis.
+For these arcs $N_m$ is also the positive attained least feasible list
+size for exact tensor conversion, over every field and square tree
+as specified there.
 \end{theorem}
 
 The constants may depend on the fixed curve. No continuity away
@@ -126,8 +128,7 @@ square-root range. The conclusion is sharp in this sense even on the
 wire curves. At $Y$ bounded we do not identify a limiting constant.
 For the general class the $o(Y)$ error may obscure the logarithmic
 term when $Y/\log m\to\infty$. On wire arcs \eqref{wirebound}
-preserves that term up to $m^{3/5}$. We do not claim optimality of
-this upper endpoint.
+preserves that term throughout the cubic window $1\le x\le K_0m^{2/3}$. This is the scale where the next residual $md^3$ remains bounded. We do not claim optimality of this endpoint.
 
 \paragraph{Why this precision matters.}
 At $x=\sqrt{m\log\log m}$ a factor polynomial in $m$ can hide the
@@ -149,10 +150,7 @@ computations give the same $A$. Sections~\ref{sec-scalar}--\ref{scount}
 establish \eqref{md} directly. Section~\ref{finish} supplies the
 bounded range and proves \eqref{central} without any regularity
 assumption on $x$ as a function of $m$.
- Section~\ref{residual} proves
-\eqref{wirebound} by bounding the jump in the stopping rule and
-counting all totals together. It resolves the residual price at
-the integer budget where the two larger terms cancel.
+ Section~\ref{residual} proves \eqref{wirebound} by correcting the interval profile with a positive polynomial, controlling the stopping jump, and counting exact totals together. It also proves a uniform integer-budget inverse, including the cancellation of the two larger terms.
 
 \section{Wire lists on a tree of squares}\label{tensor}
 Start with one vertex and repeatedly attach a square at a single existing
@@ -408,7 +406,13 @@ width count before inversion. This term affects even the sign of
 the answer at the calibration below.
 
 \begin{corollary}[Integer budgets]\label{inverse}
-If $s\to\infty$ and $s/m\to0$, then
+For each fixed $K_0>0$, uniformly over all positive integer budgets
+with $1\le s\le K_0m^{2/3}$,
+\begin{equation}\label{uniforminverse}
+ \Lambda m\sqrt E=s+\frac{A}{\Lambda^2}\frac{s^2}{m}
+                        -\frac12\log(s/\Lambda)+O_{K_0}(1).
+\end{equation}
+If more generally $s\to\infty$ and $s/m\to0$, then
 \begin{equation}\label{oldinverse}
  \Lambda m\sqrt E=s-\tfrac12\log s+O(1+s^2/m).
 \end{equation}
@@ -468,16 +472,14 @@ for large $m$. Choosing $B$ on either side of $A/\Lambda^2$
 proves \eqref{price}, without continuity of the count or any
 assumption on the jumps of the budget. In \eqref{transition}
 we always have $s/m\to0$ by multiplication by $\log s/s$.
-If $t=0$, divide \eqref{oldinverse} after subtracting $s$ by $\log s$.
-If $t>0$, then $W\to\infty$ and we can use \eqref{price} instead.
-
+Since $s^2/(m\log s)$ stays bounded, $s=O(\sqrt{m\log m})$ eventually.
+Thus \eqref{uniforminverse}, proved in Section~\ref{residual}, gives
+\eqref{transition} directly by division by $\log s$.
 For \eqref{budget}, $k_m=o(m)$, so eventually
-$s=\tfrac12\log m+u k_m$. Division by $\sqrt{m\log m}$
-gives the limit $u j\rho_*$, since the rounding loss is less
-than one bit. Taking logarithms gives $\log s/\log m\to1/2$.
-Thus $t=2(uj\rho_*)^2$, proving the stated limit.
-The bounded error needed for \eqref{quarter} is established in
-Section~\ref{residual}, which completes the inversion at $j=1$.
+$s=\tfrac12\log m+uk_m=uj\rho_*\sqrt{m\log m}+O(\log m)$.
+Consequently $As^2/(\Lambda^2m)=j^2\log m/4+o(1)$ and
+$\tfrac12\log(s/\Lambda)=\tfrac14\log m+\tfrac14\log\log m+O(1)$.
+Equation~\eqref{uniforminverse} gives both signs and \eqref{quarter}.
 \end{proof}
 
 
@@ -500,8 +502,7 @@ If $L_m=4^m$, then
 \end{equation}
 \end{corollary}
 \begin{proof}
-Here $s=\tfrac12\log m$ and $s^2/m\to0$. Equation~\eqref{oldinverse}
-gives the first equality. Divide by $\log m$ and square to obtain
+Here $s=\tfrac12\log m$ and $s^2/m\to0$. Equation~\eqref{uniforminverse} gives the first equality. Divide by $\log m$ and square to obtain
 the second. For the example with demands $3,4$ the limit is
 $49/(2400(\log2)^2)$.
 \end{proof}
@@ -945,11 +946,11 @@ Thus the allocation belongs to \(\operatorname{keep}\) whenever
 \noindent\textit{The change of coordinate.}
 Set
 \[
- L=8a^3+6aD,\qquad f(y)=y-ay^2+ky^3+Ly^4,\qquad C=17^4 L .
+ L_4=8a^3+6aD,\qquad f(y)=y-ay^2+ky^3+L_4y^4,\qquad C=17^4 L_4 .
 \]
 For \(0\le z\le y\) one has \(f(y)-f(z)\ge(y-z)/2\).  In fact,
 \[
- a(y+z)\le \tfrac12+L(y+z)(y^2+z^2),
+ a(y+z)\le \tfrac12+L_4(y+z)(y^2+z^2),
 \]
 since if \(a(y+z)>1/2\) then \(y^2+z^2\ge(y+z)^2/2>1/(8a^2)\).
 Factoring \(y-z\) in the polynomial difference now gives the claim.
@@ -957,7 +958,7 @@ In particular \(f(0)=0\) and \(f(y)\ge y/2\).  Every point of \([0,Z]\)
 has a unique nonnegative inverse, lying in \([0,2Z]\).  On this latter
 interval \(f\) is Lipschitz with constant
 \[
-                 \ell=1+3k(2Z)^2+4L(2Z)^3
+                 \ell=1+3k(2Z)^2+4L_4(2Z)^3
 \]
 by the derivative bound.
 
@@ -983,9 +984,9 @@ Subtract this and \(2q\) from \(f((j+1)t)\).  The choice of \(k\)
 cancels the term in \(j^3t^3\), leaving the stated cubic.  The quartic
 coefficient is
 \[
-                L\bigl((j+1)^4-2j^4\bigr)+3aD j^4 .
+                L_4\bigl((j+1)^4-2j^4\bigr)+3aD j^4 .
 \]
-Since \(3aD\le L/2\), it is at most \(17^4L\) for \(j\le16\) and
+Since \(3aD\le L_4/2\), it is at most \(17^4L_4\) for \(j\le16\) and
 nonpositive for \(j\ge16\) by \((17/16)^4<3/2\).  This proves the
 claim uniformly even for large individual allocations.
 
@@ -1384,55 +1385,106 @@ subsequence of $Y$, so $Y\to\infty$. This contradicts \eqref{md},
 proved in Sections~4--7 for exactly this situation.
 \end{proof}
 
-\section{The bounded remainder on wire arcs}\label{residual}
+\section{The cubic window and exact integer-budget inverse}\label{residual}
 
-We prove \eqref{wirebound} for the fixed data of
-Section~\ref{tensor} and then \eqref{quarter}. Proposition~\ref{oper}
-transfers both estimates to the actual optima uniformly over
-fields and square trees, with the block limit taken first.
+We prove \eqref{wirebound} in its full stated range. Fix the prefactor
+$K_0>0$ (distinct from the integer allocation total $K$) and assume
+$1\le x\le K_0m^{2/3}$. Uniformly,
+$d\le K_0m^{-1/3}$ and $dY=x^3/m^2\le K_0^3$.
+The upper estimate will use the global lower cubic bound alone.
+The lower estimate needs the local quartic upper bound; for the
+physical arcs this follows from Proposition~\ref{arc}, since
+$C(s)=c+sD(s)$ and the quartic coefficient after subtracting the cubic
+is $(4D(s)+C(s)^2)/(2\xi P)$, bounded near zero.
 
-The difficulty is to keep the loss bounded even when $Y$ diverges.
-The lower estimate needs a rate at which the curve approaches its cubic.
-For the upper estimate we must control both the jump in the stopping
-rule and the cost of summing over different speeds. Throughout this
-section the band in \eqref{wirebound} gives
+\subsection*{A polynomial reserve in the interval profile}
+
+Use the precise notation of Section~\ref{sec-scalar}, in particular
+$v=1/q$, $R=5\log q$, $\Delta=U-S-u$, $w=\Delta-v(K-p)$,
+$\eta=\phi(U)-\phi(S)-u$.
+The near estimate for $|w|\le1/64$ proves
+$E-(e^{-\eta}-1)^2\le-3w^2/4+500\tau^3$.
+Since $U\le S+2$ uniformly there eventually, the bounds on the
+polynomials and factored differences of degree at most three hold
+on this strip with $H'=C_{\rm loc}(1+S)^3$, $C_{\rm loc}\ge\max(1,c)$,
+instead of $CR^3$ (enlarge a fixed constant for the finitely many
+coefficients). Uniformly $vH'\le10^{-6}$ eventually even at $S=R$;
+keep the original cutoff condition that $M(s)$ is affine for $qs\le R$.
+Thus the same near estimate holds with reserve $Bv^3(1+S)^9$,
+where $B=500C_{\rm loc}^3$.
+
+The pressure calculation and the profile share a useful operator.
+For polynomials let $T_u f(S)=f(S+u)$ and $\mathcal L=2I-T_u$.
+Writing $\Delta_u=T_u-I$ (which lowers degree) gives
 \[
- d\le m^{-2/5},\qquad dY=md^3=Y^2/x\le m^{-1/5},
- \qquad dY^2\le1.
+ \mathcal L^{-1}f=\sum_{j=0}^{\deg f}\Delta_u^j f
+   =\mathbb E[f(S+uJ)],\qquad \Pr(J=j)=2^{-j-1},\ j\ge0 .
 \]
-In particular $d(1+Y)\to0$ uniformly.
+The second equality follows by summing the shifted geometric series
+and applying $\mathcal L$, which is invertible on each finite-degree
+polynomial space. In particular, the same geometric moments in the
+allocation calculation determine the polynomial shift equations: $P=\mathcal L^{-1}(cS^2)$ and $Q=\mathcal L^{-1}(-DS^3-K^2+2Kp)$ by \eqref{eq-scalar-polynomials}.
+For example $\mathbb E J=1$, $\mathbb E J^2=3$,
+$\mathbb E J^3=13$, $\mathbb E J^4=75$. This is an identity of
+polynomials, not an interchange of an unbounded exponential moment.
 
-\subsection*{Lower estimate with varying precision}
+Choose $M\ge1$ so large that $(1+2/M)^9\le17/16$, and
+$C_T\ge2(B+C_4+1)$. Put $T(S)=C_T\mathcal L^{-1}(S+M)^9$.
+The finite differences have nonnegative coefficients in $S+M$,
+so $T$ is increasing on $S\ge0$, $T(S)\ge C_T(1+S)^9$,
+and $T(U)\le(17/16)T(S)$ whenever $S\le U\le S+2$.
+Define
+\[
+ \widetilde\phi(S)=\phi(S)+v^3T(S),\qquad
+ \widetilde F_q(s)=e^{-\widetilde\phi(\min(qs,R))}
+                         -e^{-\widetilde\phi(R)} .
+\]
+The new profile is increasing, and $|\widetilde\phi(S)-S|\le2$
+uniformly on the cutoff eventually. For the new square let
+$\widetilde\eta=\eta+\theta$, $\theta=v^3[T(U)-T(S)]\ge0$.
+Since $\eta\ge-u$, the derivative of $(e^{-z}-1)^2$ has absolute
+value at most four throughout $z\ge\eta$.
+In the near interval $\theta\le v^3T(S)/16$, and
+$-2T(S)+T(U)\le-15T(S)/16$.
+Consequently the increased square error is at most
+$v^3T(S)/4$, and including the quartic error,
+\[
+ E+v^3[-2T(S)+T(U)]-(e^{-\widetilde\eta}-1)^2+C_4v^3 S^4
+ \le-3w^2/4 .
+\]
+Indeed the remaining correction is at most
+$v^3[B(1+S)^9+C_4S^4-11T(S)/16]\le0$.
+For $|w|\ge1/64$ the original far argument gives
+$E-(e^{-\eta}-1)^2\le2\cdot10^{-6}-1/129^2<-2\cdot10^{-5}$.
+The extra exponent and square corrections, and the quartic term,
+are uniformly $o(1)$ on $S,U\le R$ (use $v^3T(R)\to0$ and
+the derivative bound four). Thus we retain a fixed
+$\gamma'=10^{-5}$ throughout. The exponential identity
+\eqref{eq-scalar-square}, and its clipping argument, give
+\[
+ 4(\widetilde F_q(s)-\widetilde F_q(t))
+          \le\exp(q(t-h(s))-\gamma'\Pi_q(s,t)).
+\]
+At zero $\widetilde\phi(0)=vP(0)-v^2Q(0)+v^3T(0)$ and
+the cutoff mass is at most $e^2q^{-5}$. Thus, setting $C_2=T(0)+1$,
+eventually
+$\widetilde F_q(0)\ge\exp[-vP(0)+v^2Q(0)-C_2v^3]$.
+For example the loss from changing the exponent by $-v^3$ is at
+least $v^3e^{-\widetilde\phi(0)-v^3}$, which dominates the cutoff.
+This is the trial with mass reserve $C_2/q^3$ and zero cell error.
 
-Write $D(s)$ for the coefficient of $s^3$ in the proof of
-Proposition~\ref{arc}. Since $C(s)=c+sD(s)$, the coefficient of $s^4$
-after subtracting the cubic is $(4D(s)+C(s)^2)/(2\xi P)$.
-It is bounded above by some $C_4\ge0$ near zero.
-
-Use the construction of Section~\ref{sec-scalar} for the exact cubic
-with $\varepsilon_q=q^{-1/2}$. To justify this changing tolerance,
-recall $R=5\log q$, $H=CR^3$. The cutoff conditions hold uniformly
-for large $q$, since $500H^3+C_4R^4\le\sqrt q$ eventually and
-$e^3\le\varepsilon_q q^3$. For $0\le s\le R/q$ replacing the cubic by $h$
-costs at most $q C_4s^4\le\varepsilon_q/q^2$ in the exponent.
-Beyond the cutoff the interval mass vanishes. Thus
-\eqref{eq-scalar-mass} and \eqref{eq-scalar-cell} hold for the wire
-curve with $2\varepsilon_q$ in place of $\varepsilon$.
-
-In the grid of Section~5 use $\alpha=1$ and $b_0=ub$.
-For $q=(b_0+y)/d$, $y=j/\lfloor\sqrt m\rfloor$ and
-$0\le j<\lfloor\sqrt{m/x}\rfloor$, we have $0\le y\le1$,
-$xy^2\le4$, $yY\le2$ and $\varepsilon_qY\le1/\sqrt{b_0}$.
-Since $\mathcal R(c,D)=Ab_0^2$, the exponent in the volume
-inequality there is at least
+Use the grid of Section~5, $b_0=ub$, $q=(b_0+y)/d$,
+$y=j/\lfloor\sqrt m\rfloor$, $0\le j<\lfloor\sqrt{m/x}\rfloor$.
+Uniformly $y\le1$, $xy^2\le4$, $yY\le2K_0^{3/2}$, and
+$mC_2/q^3=C_2x^3/[m^2(b_0+y)^3]\le C_2K_0^3/b_0^3$.
+The price exponent here is
 \[
  m\log4-\Lambda x-\frac{xy^2}{b_0+y}
-             +\frac{Ab_0^2-4\varepsilon_q}{(b_0+y)^2}Y
- \ \ge\ m\log4-\Lambda x+AY-O(1).
+            +\frac{Ab_0^2}{(b_0+y)^2}Y-\frac{mC_2}{q^3}
+ \ge m\log4-\Lambda x+AY-O_{K_0}(1).
 \]
-The separated-price estimate of Section~5 still applies since
-$q\ge b_0/d\to\infty$ uniformly and $\gamma$ is unchanged.
-Summing gives $R_m(x)\ge AY-O(1)$.
+The separated-price bound uses the fixed $\gamma'$ and $q\to\infty$,
+so summing the grid gives the lower half of \eqref{wirebound}.
 
 \subsection*{A bounded jump in the allocation}
 
@@ -1451,7 +1503,10 @@ fixed $J_*>0$ let $T$ count the allocations with $0\le K\le m+1$ and
 \end{equation}
 We claim $N_m(d^2)\le J_*Tm/\sqrt x$.
 
-Set $\varepsilon=(1+Y)^{-1}$ and $F(w)=2xw-(13k/w^2+\varepsilon)Y$.
+Fix $C_e\ge1$, chosen below, and set
+$\varepsilon=\min(1,C_e/(1+Y))$ and $F(w)=2xw-(13k/w^2+\varepsilon)Y$.
+Here $d\le1$ eventually, $\varepsilon Y\le C_e$ and
+$d/\varepsilon\le\max(d,(d+K_0^3)/C_e)$.
 This is increasing with $0\le F(w)\le m/2$ on $[\sqrt a,b]$ for large $m$.
 As in Lemma~\ref{uppernet}, increment a feasible failing allocation of
 largest total, testing $r\le F(v)$. The successor passes, including
@@ -1465,8 +1520,8 @@ One increment therefore increases $v^2$ by at most
 $((c-a)/d+2a)/m\le 10c/x$. Dividing by the sum of the two speeds
 bounds the change of $v$, and both squared speeds are at least $a$.
 Thus $F(v)$ increases by at most $20c/\sqrt a+130kc/a^2$, since $Y\le x$.
-Accounting for the unit change in $r$ and $\varepsilon Y\le1$ proves
-\eqref{trimkeep} for $J_*\ge2+20c/\sqrt a+130kc/a^2$.
+Accounting for the unit change in $r$ and $\varepsilon Y\le C_e$ proves
+\eqref{trimkeep} for $J_*\ge1+C_e+20c/\sqrt a+130kc/a^2$.
 The passing allocation also satisfies $r\le F(\widehat v)$.
 
 Use the price proof and width meshes of Section~6 with $\widehat v$.
@@ -1478,11 +1533,13 @@ The fine mesh still costs at most $C_1m/\sqrt x$. At larger widths,
 round again in the original coordinates by the new stopping rule.
 This gives a possibly different retained allocation of width at least
 $w_0/12$. Take $\sigma=\varepsilon^2\min\{w_*/24,c(w_*/24)^2/12\}$.
-The price requirement $2bd\le cw_0/96$ follows uniformly from
-$d(1+Y)\to0$. The ordinary mesh costs $O((1+Y)^2)=O(m/\sqrt x)$
-since $Y^2\le m/x$. Add the two lists separately, discard invalid
-boxes and intersect the survivors with the cube. Increasing $J_*$
-to include the sum of the mesh constants proves the claim.
+Choose $C_e>384b(1+K_0^3)/(cw_*)$. Then the price requirement
+$2bd\le cw_0/96$ follows uniformly from the bound on $d/\varepsilon$.
+The ordinary mesh costs $O_{K_0}((1+Y)^2)=O_{K_0}(m/\sqrt x)$ because
+\[
+ (1+Y)^2\sqrt x\le 2\sqrt x+2x^{9/2}/m^2=O_{K_0}(m).
+\] Add the two lists separately, discard invalid
+boxes and intersect the survivors with the cube. Increasing $J_*$ (depending only on fixed curve and $K_0$) to include the sum of the mesh constants proves the claim.
 
 \subsection*{Counting all totals at once}
 
@@ -1559,9 +1616,9 @@ Each word satisfying \eqref{trimtests} therefore obeys
 Indeed the logarithm is at least
 $(A-U-2b\tau+uH)Y+(u-1/2)(R-z)\ge0$.
 Sum over all words on the right. By \eqref{trimmass},
-$W^m\le\exp\{UY+O(1)\}$ since $md^3\le1$.
+$W^m\le\exp\{UY+O_{K_0}(1)\}$ since $md^3\le K_0^3$.
 Thus \eqref{trimanti} bounds the count for any one choice by
-$O(m^{-1/2})\exp(m\log4-\Lambda x+AY)$.
+$O_{K_0}(m^{-1/2})\exp(m\log4-\Lambda x+AY)$.
 Each word determines its total $K$, so this estimate covers all totals.
 
 Put $A_0=13k/b^2$, $A_1=13k/a$, $A_2=2A_1/b$.
@@ -1575,17 +1632,18 @@ and $A-uA_0=(4u+2/3)c>0$.
 \[
  \begin{gathered}
  t=1/b,\quad \tau=(2u-3/2)c/b<0,\quad H=-A_0,\\
- J'=J_*+L_f^2/b+A_2L_f,\qquad F_0=-\tau(1+J_*+2L_f+A_1).
+ J'=J_*+K_0^3(L_f^2/b+A_2L_f),\\
+ F_0=-\tau[1+J_*+(2L_f+A_1)K_0^3].
  \end{gathered}
 \]
 Here $\alpha=-\beta=-c/(2b)$ and $U=11c/3$, giving equality in
 \eqref{trimvalid}. Since $v<b$, $d(3cm-V)=x(b^2-v^2)$.
 Adding the score correction to $2xv$ gives $2bx-x(b-v)^2/b$.
 Also $13k/v^2-A_0\le A_2(b-v)$ by factoring $b^2-v^2$.
-Both losses fit in $J'-J_*$ because $xd^2=dY\le1$.
+Both losses fit in $J'-J_*$ because $xd^2=dY\le K_0^3$.
 Thus $R\ge z$. The bound
 $r\ge2bx-(2L_f+A_1)Y-J_*$ from \eqref{trimkeep} gives the
-other inequality since $d\le1$, $dY\le1$ and $\tau<0$.
+other inequality since $d\le1$, $dY\le K_0^3$ and $\tau<0$.
 \item For $b-v>L_f d$ take $(3/b,0,H_f,J_*,0)$.
 Now \eqref{trimvalid} reduces to $0\le A$.
 The score correction raises $2xv$ above $2bx$ by
@@ -1593,30 +1651,49 @@ $x(b-v)(1+3v/b)\ge L_fY$, paying for both $A_1Y$ and $H_fY$.
 \end{itemize}
 Adding the three bounds for $T$ and multiplying by the bound
 $J_*m/\sqrt x$ on labels per allocation gives
-$N_m(d^2)\le C\sqrt{m/x}\exp(m\log4-\Lambda x+AY)$.
-This completes \eqref{wirebound}.
+$N_m(d^2)\le C_{K_0}\sqrt{m/x}\exp(m\log4-\Lambda x+AY)$.
+This proves the upper half of \eqref{wirebound}; it needs only the global lower cubic bound, not the quartic upper estimate.
 
-\subsection*{Inverting at cancellation}
+\subsection*{Uniform inverse for exact integer budgets}
 
-Set $j=1$ in \eqref{budget}, $t_m=\sqrt{m\log m}$ and
-$c_*=u\rho_*/\Lambda=1/(2\sqrt A)$. For fixed real $B$ let
-$X_B=(s-\tfrac14\log\log m+B)/\Lambda$.
-Eventually $s=\tfrac12\log m+u\lfloor\rho_*t_m\rfloor$, so
-$X_B=c_*t_m+O(\log m)$. Hence $X_B\ge1$ eventually and
-$X_B^{10}/m^6=O((\log m)^5/m)\to0$.
-Since $t_m\log m/m\to0$,
+Fix the physical wire data and $K_0>0$. For fixed $J$ set
 \[
- AX_B^2/m=\tfrac14\log m+o(1),\qquad
- \tfrac12\log X_B=\tfrac14\log m+\tfrac14\log\log m
-                         +\tfrac12\log c_*+o(1).
+ X_J=(s+(A/\Lambda^2)s^2/m-\tfrac12\log(s/\Lambda)+J)/\Lambda .
 \]
-By \eqref{wirebound}, $\log N_m((X_B/m)^2)-\log L_m$
-differs from $-B-\tfrac12\log c_*$ by at most $M+1$ eventually.
-Take $B_*=M+2+\tfrac12|\log c_*|$. At $B=-B_*$ the count exceeds
-$L_m$, and at $B=B_*$ it is smaller. Proposition~\ref{oper} gives
-$X_{-B_*}<m\sqrt E\le X_{B_*}$. This proves \eqref{quarter},
-including strict negativity once $\log\log m>4B_*$ in this range.
+Choose $S_0(K_0)\ge1$ sufficiently large, and for the moment impose
+$S_0(K_0)\le s\le K_0m^{2/3}$ and $|J|\le\sqrt s$.
+Since $s/m\to0$ uniformly and $|\log(s/\Lambda)|=O(\sqrt s)$,
+we have $1\le s/(2\Lambda)\le X_J\le3s/(2\Lambda)$ eventually.
+In particular $X_J\le K' m^{2/3}$ with $K'=3K_0/(2\Lambda)$.
+Using the difference of squares, $s^3/m^2\le K_0^3$ and
+$s^{3/2}/m\le K_0^{3/2}$ gives
+$|X_J^2-(s/\Lambda)^2|/m=O_{K_0}(1)$ independently of $J$ in
+this range, and $|\log X_J-\log(s/\Lambda)|\le1$.
+Equation~\eqref{wirebound} thus yields
+\[
+ \log N_m((X_J/m)^2)-\log L=-J+O_{K_0}(1)
+\]
+with a bound independent of $J$. Choose fixed $J_*>0$ beyond this
+bound and enlarge $S_0(K_0)$ to include $J_*^2$.
+The probes $\pm J_*$ straddle the exact integer budget, so
+Proposition~\ref{oper} gives $X_{-J_*}<m\sqrt E\le X_{J_*}$.
 
+For the remaining bounded range $1\le s\le S_0(K_0)$, choose a
+fixed $X\ge1$ sufficiently large: the uniform count with prefactor
+one bounds $\log N_m((X/m)^2)-H_m$
+above by $-\Lambda X-\tfrac12\log X+AX^2/m+M_1$.
+For large $m$ this is strictly below $-S_0(K_0)$ by choice of $X$.
+Thus $0\le m\sqrt E\le X$ by the same exact inversion.
+All terms in \eqref{uniforminverse} are bounded uniformly here.
+This proves \eqref{uniforminverse} over the full stated range,
+with no relaxation of integer budgets. The calibrated sign and exact
+power in Section~3 follow directly.
+
+The scale $2/3$ is where $md^3$ stays bounded, not a claimed optimal
+endpoint. We do not determine a further coefficient or the limiting
+bounded remainder. The quartic hypothesis is sufficient for general box curves, without
+continuity away from zero. The same abstract theorem and its attained
+minimum are machine-checked, as are the physical tensor corollaries.
 \section{Scope and precedents}
 \paragraph{Tensor conversion.}
 OpenAI's spectral, geometric and selector results \cite{geometry}
@@ -1743,6 +1820,19 @@ Our cuts have flat wire spectra. The logarithm comes from counting lists
 after the block limit. The two competing terms in
 Corollary~\ref{inverse} belong to the same vanishing-cap regime.
 
+\paragraph{Probability analogues.}
+Petrov's classical treatment of large deviations (Chapter VIII
+\cite{petrov}) explains the role of cubic corrections in exponential
+tilts under moment-generating hypotheses. Here the geometric variable $J$ has all polynomial moments but
+$\mathbb E e^{tJ^2}=\infty$ for $t>0$, so a two-sided neighborhood for
+the quadratic score is unavailable. We use a one-sided bound with a
+trimmed score, related in technique to truncated moment estimates
+\cite{nagaev,nagaev79}. The extraction
+of a fair Bernoulli part in \eqref{trimanti} is a finite weighted
+anti-concentration counterpart of Davis and McDonald's local-limit
+method \cite{dm}. These are analytical precedents, not results on
+integer product-box covering or its tensor conversion interpretation.
+
 \paragraph{A scale-family analogue.}
 The polynomial factor has a classical counterpart. The weighted
 normalized maximum likelihood complexity of an exponential scale
@@ -1761,31 +1851,38 @@ The count is for a fixed curve and the tensor corollaries require
 identical squares, positive unequal demands and endpoint slope two.
 The threshold does not give a uniform finite block length as $m$ grows.
 The argument makes no assertion about arbitrary gluings, prescribed
-menus in general, approximation errors or the optimal extent of
-\eqref{wirebound}. At the critical budget the bounded error in
+menus in general, approximation errors or the optimal extent of the cubic window \eqref{wirebound}. At the critical budget the bounded error in
 \eqref{quarter} does not determine a limiting constant.
 
 \paragraph{Formal scope and contributions.}
 The Lean development proves \eqref{central} and its operational
 form as \texttt{CriticalLists.uniform} and \texttt{CriticalLists.tensor}.
 In \texttt{ArcCost.Endpoint.MD}, the theorems
-\texttt{critUniform} and \texttt{criticalCount} give \eqref{wirebound}.
-The operational minimum and sign in \eqref{quarter} are combined
+\texttt{critUniformGeneral} and \texttt{criticalCountGeneral}
+give \eqref{wirebound} for physical arcs with arbitrary fixed
+prefactor. The exact inverse over all losses $s\ge1$ in this window is
+\texttt{inverseGeneralCubicAllLoss};
+\texttt{actualInverseGeneralCubicAllLoss} links the attained operational
+minimum and equality of the fixed and flexible feasible price sets. The abstract quartic theorem and positive attained minimum are separately
+formalized as \texttt{abstractCubicUniform} and
+\texttt{abstractCubicAttained}; \texttt{abstractCubicUpper} requires
+only the global lower bound. The operational minimum and sign in \eqref{quarter} are combined
 in \texttt{criticalActual}. The tensor applications use the spectral
 library \cite{geometry}. Both analytic estimates are independent of
 its results. See also \texttt{ArcCost.Counter.counterexample} for
 the split obstruction and \texttt{PhysicalReferee.actual} for the
-integer transition. The proof map records the precise hypotheses,
+integer transition. The original proof map and additive verification supplement record the precise hypotheses,
 including the imported results. Probability notation in the prose
 often corresponds to finite sums in the formalization.
 
-Ali Reza Motavalli initiated the investigation and specified its
-scope and verification criteria. OpenAI Codex agents developed the
-arguments, wrote the Lean proofs, performed computational checks and
-drafted the manuscript. The agent checking the consolidated
+Ali Reza Motavalli contributed to problem selection, critical interrogation
+of intermediate arguments and direction of solution strategies, and specified
+scope and verification criteria. OpenAI ChatGPT (Codex) assisted with mathematical
+development, formalization, computation and drafting; Google Gemini assisted with
+mathematical critique and refinement. The agent checking the consolidated
 formalization also contributed to the critical residual calculation.
 That check is not an independent review of the residual.
-The computational checks do not constitute human peer review.
+The cubic-window proof was additionally reviewed by separate AI agents, including Gemini, with all formal statements independently replayed from their supplied sources against pinned baseline dependencies. Version 2.0.0, 24 December 2026; unrefereed preprint. The computational checks do not constitute human peer review.
 
 \begin{thebibliography}{99}
 \small\setlength{\itemsep}{0.5pt}\setlength{\parsep}{0pt}\raggedright
@@ -1801,6 +1898,10 @@ The computational checks do not constitute human peer review.
 \bibitem{btw}G. Boreland, I. G. Todorov and A. Winter, \href{https://arxiv.org/pdf/2103.14091}{\emph{Information theoretic parameters of non-commutative graphs and convex corners}}, arXiv:2103.14091.
 \bibitem{jitsu}Y. Jitsumatsu, \href{https://arxiv.org/pdf/2312.03784}{\emph{Computation of the optimal error exponent function for fixed-length lossy source coding in discrete memoryless sources}}, arXiv:2312.03784v2.
 \bibitem{gkp}F. Gamboa, T. Klein and C. Prieur, \href{https://arxiv.org/pdf/0707.1461}{\emph{Conditional large and moderate deviations for sums of discrete random variables. Combinatoric applications}}, arXiv:0707.1461.
+\bibitem{petrov}V. V. Petrov, \href{https://doi.org/10.1007/978-3-642-65809-9}{\emph{Sums of Independent Random Variables}}, Springer, 1975, Chapter VIII, pp. 217--255.
+\bibitem{nagaev}D. H. Fuk and S. V. Nagaev, \href{https://doi.org/10.1137/1116071}{\emph{Probability inequalities for sums of independent random variables}}, Theory Probab. Appl. 16 (1971), 643--660.
+\bibitem{nagaev79}S. V. Nagaev, \href{https://doi.org/10.1214/aop/1176994938}{\emph{Large deviations of sums of independent random variables}}, Ann. Probab. 7 (1979), 745--789.
+\bibitem{dm}B. Davis and D. McDonald, \href{https://doi.org/10.1007/BF02218051}{\emph{An elementary proof of the local central limit theorem}}, J. Theor. Probab. 8 (1995), 693--701.
 \bibitem{geometry}OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}, 2026. See the accompanying \href{https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/LinearAlgebra/SpectralBooks}{SpectralBooks formal library}, especially \texttt{Theorem}, \texttt{FinitePriceSpace}, \texttt{PlacementPullback}, \texttt{EveryField}, \texttt{SpectralBookTheorem}, \texttt{GroundFieldComparison}, \texttt{WireTile}, \texttt{RepeatWireTile}, \texttt{ProfileShortening}, \texttt{ProfileWireCost} and \texttt{SelectorSubrank}.
 \bibitem{atg}OpenAI, \href{https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026}{\emph{Arithmetic tensor geometry}}, December 2026, especially the theorems on modular approximation of shared labels and correlation with shared labels.
 \bibitem{zrl}Z. Zhu, J. Ren and Q. Liu, \href{https://arxiv.org/abs/2612.31998v1}{\emph{Sharp Two-Cut Trade-offs and Three-Cut Separations for Restricted Partition Rank}}, arXiv:2612.31998v1, 19 December 2026. See Lemma 2.1, Theorems 2.2 and 5.4 and Section 7.

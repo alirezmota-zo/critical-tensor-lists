@@ -1,0 +1,5 @@
+'ArcCost.Endpoint.MD.abstractCubicAttained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.MD.abstractTrialCubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.MD.abstractCubicUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.MD.abstractCubicLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.MD.abstractCubicUniform' depends on axioms: [propext, Classical.choice, Quot.sound]

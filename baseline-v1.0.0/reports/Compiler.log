@@ -1,0 +1,430 @@
+MODULE AllPowers bytes 156
+'ArcCost.dominate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.payWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Arc bytes 226
+'ArcCost.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Articulation bytes 350
+'ArcCost.SquareTree.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.SquareTree.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.SquareTree.placeReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.SquareTree.place' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE ArticulationCheck bytes 285
+'ArcCost.SquareTree.nontrivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.ArticulationCheck.twoSquares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.ArticulationCheck.twoNorms' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Asymptotic bytes 86
+'ArcCost.asymptoticSupply' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE AttainedExcess bytes 296
+'ArcCost.Endpoint.Physical.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.Physical.excess_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.Physical.implementation' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Attainment bytes 82
+'ArcCost.closedBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE AuditBridge bytes 246
+'R6Audit.clipSizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6Audit.rawTensorCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6Audit.printedScalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Certified bytes 349
+'PhysicalReferee.clippedCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalReferee.calibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalReferee.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysicalReferee.recenter' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Cone bytes 241
+'ArcCost.composition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.gridCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.intervalMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Count6 bytes 362
+'ArcCost.Endpoint.sharpComps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.atypical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.atypicalUniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.atypicalBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Count6Central bytes 271
+'ArcCost.Endpoint.starsBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.centerEstimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.sharpComps' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Count6Tilt bytes 270
+'ArcCost.Endpoint.secondPartial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.secondLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.smallTilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Counter bytes 533
+'ArcCost.Counter.scheme_iff_maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Counter.maps_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Counter.no_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Counter.term_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Counter.no_slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Counter.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE CritAccept bytes 100
+'ArcCost.Endpoint.MD.Refined.acceptsOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE CritActual bytes 188
+'ArcCost.Endpoint.MD.criticalActual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.MD.critical34' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE CritAnti bytes 90
+'ArcCost.Endpoint.MD.critAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE CritBounds bytes 0
+MODULE CritBuild bytes 0
+MODULE CritCommon bytes 0
+MODULE CritCover bytes 91
+'ArcCost.Endpoint.MD.critCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE CritCross bytes 0
+MODULE CritInvert bytes 191
+'ArcCost.Endpoint.MD.CritInv.probeSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.MD.critInvert' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE CritKernel bytes 0
+MODULE CritLower bytes 91
+'ArcCost.Endpoint.MD.critLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE CritMoment bytes 648
+CritMoment.lean:130:19: warning: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CritMoment.lean:130:32: warning: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+MODULE CritPush bytes 90
+'ArcCost.Endpoint.MD.critPush' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE CritResult bytes 282
+'ArcCost.Endpoint.MD.critUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.MD.critUniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.MD.criticalResidual' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE CritSteps bytes 0
+MODULE CritTensor bytes 95
+'ArcCost.Endpoint.MD.criticalCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE CritTips bytes 0
+MODULE CritValid bytes 0
+MODULE CrossRegimes bytes 793
+'IndependentR4.balancedLinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentR4.balancedGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentR4.match34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentR4.price99' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentR4.entropy4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentR4.threeBit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentR4.lowBudgetFailure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentR4.criticalBudgetSuccess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentR4.highBudgetSuccess' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Curve6 bytes 943
+'ArcCost.Endpoint.Physical.limit6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.Physical.c6_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.Physical.coeff6_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.Physical.coeff6_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.Physical.curvature6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.Physical.expansion6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.Physical.c6_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.Physical.c6_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentR4.c6_34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentR4.constant6_34' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Dense6 bytes 85
+'ArcCost.Endpoint.dense6' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE EndpointJoint bytes 84
+'ArcCost.Endpoint.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE EndpointLower bytes 84
+'ArcCost.Endpoint.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE EndpointMass bytes 175
+'ArcCost.Endpoint.shellMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.rectMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE EndpointMinimum bytes 270
+'ArcCost.Endpoint.entropy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.endpointJoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE EndpointPacking bytes 177
+'ArcCost.Endpoint.concentrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE EndpointPadding bytes 86
+'ArcCost.Endpoint.padding' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE EndpointPhase bytes 255
+'ArcCost.Endpoint.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE EndpointSlope bytes 468
+'ArcCost.Endpoint.Physical.arc_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.Physical.inBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.Physical.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.Physical.slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.Physical.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE EndpointUpper bytes 177
+'ArcCost.Endpoint.compCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.upperCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Exact6 bytes 288
+'ArcCost.Endpoint.Physical.exactPower6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.Physical.implementation6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentR4.critical34' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Final6 bytes 195
+'ArcCost.Endpoint.Physical.secondOrder6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.Physical.logLog6' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Flower6 bytes 92
+'ArcCost.Resolution.Flower.tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Gap bytes 230
+'ArcCost.directions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.inflate' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE GeometricEntropy bytes 359
+'ArcCost.Endpoint.geometricEntropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.lowSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.highSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Inflation bytes 83
+'ArcCost.inflatedCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE InverseTiny6 bytes 296
+'ArcCost.Endpoint.Physical.scaledThreshold6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.Physical.bounded6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.Physical.surplus6' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Invert6 bytes 100
+'ArcCost.Endpoint.Physical.invertLimit6' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE LArc bytes 103
+'ArcCost.Endpoint.MD.CritLow.physicalTrial' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE LDelta bytes 202
+'ArcCost.Endpoint.MD.CritInv.quadShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.MD.CritInv.residualLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE LPrice bytes 202
+'ArcCost.Endpoint.MD.CritLow.priceReserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.MD.CritLow.largePrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE LProbe bytes 285
+'ArcCost.Endpoint.MD.CritInv.offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.MD.CritInv.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.MD.CritInv.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE LScalar bytes 100
+'ArcCost.Endpoint.MD.CritLow.sharpTrial' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Localized bytes 156
+'ArcCost.cutDrift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.cutSides' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Lower6 bytes 96
+'ArcCost.Endpoint.nearCriticalLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE LowerGrid6 bytes 89
+'ArcCost.Endpoint.gridBound6' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE LowerMass6 bytes 176
+'ArcCost.Endpoint.imageBox6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.pressure6' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE LowerParam6 bytes 260
+'ArcCost.Endpoint.optimized6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.min6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.gridCard6' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE LowerTrial6 bytes 176
+'ArcCost.Endpoint.trials6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.manyPrices6' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Mesh bytes 83
+'ArcCost.coveredPacket' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Moving6 bytes 292
+'ArcCost.Endpoint.Physical.critical6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.Physical.polynomial6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.Physical.deficit6' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Operational bytes 157
+'ArcCost.operational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.capped' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE OperationalInverse bytes 87
+'R6Audit.operationalLogLog' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Optimum bytes 237
+'ArcCost.leastBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.exactMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Packet bytes 76
+'ArcCost.packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE PhysArc bytes 552
+'ArcCost.Endpoint.MD.arcData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.MD.arcThird_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.MD.physicalD_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.MD.params' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.MD.coeff34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.MD.coeff34_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE PhysBound bytes 0
+MODULE PhysBudgets bytes 92
+'ArcCost.Endpoint.MD.budgetData' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE PhysControl bytes 0
+MODULE PhysCover bytes 90
+'ArcCost.Endpoint.MD.upperNet' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE PhysCoverCost bytes 0
+MODULE PhysCoverGrid bytes 0
+MODULE PhysCoverMesh bytes 0
+MODULE PhysCoverStep bytes 0
+MODULE PhysDefs bytes 0
+MODULE PhysDense bytes 87
+'ArcCost.Endpoint.MD.dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE PhysDual bytes 0
+MODULE PhysInverse bytes 182
+'ArcCost.Endpoint.MD.inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.MD.crossover' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE PhysLimit bytes 262
+'ArcCost.Endpoint.MD.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.MD.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.MD.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE PhysMain bytes 269
+'ArcCost.Endpoint.MD.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.MD.cancelled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.MD.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE PhysMass bytes 180
+'ArcCost.Endpoint.MD.imageBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.MD.pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE PhysNet bytes 0
+MODULE PhysOperational bytes 458
+'ArcCost.Endpoint.MD.tensorCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.MD.operational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.MD.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.MD.transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.MD.example34' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE PhysOptimal bytes 0
+MODULE PhysPrice bytes 92
+'ArcCost.Endpoint.MD.lowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE PhysScalar bytes 88
+'ArcCost.Endpoint.MD.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE PhysScalarCell bytes 0
+MODULE PhysScalarGap bytes 0
+MODULE PhysScalarPoly bytes 0
+MODULE PhysScalarReady bytes 0
+MODULE PhysSum bytes 90
+'ArcCost.Endpoint.MD.sumBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE PhysTilt bytes 91
+'ArcCost.Endpoint.MD.pointTilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE PhysUpper bytes 92
+'ArcCost.Endpoint.MD.upperBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE PhysicalCover bytes 193
+'ArcCost.Endpoint.Physical.intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.Physical.costZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Portal bytes 82
+'ArcCost.actualSupply' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE R4Compare bytes 243
+'R6Audit.nondegenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6Audit.oneNonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6Audit.deepCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE R4Inverse bytes 239
+'R6Audit.deepTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6Audit.deepInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R6Audit.rateDeep' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Rates bytes 375
+'ArcCost.Endpoint.countFits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.Physical.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.Physical.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.Physical.phases' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Retained bytes 83
+'R6Audit.lowerRetained' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE RidgeSum6 bytes 181
+'ArcCost.Endpoint.ridgeSumSharp6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.ridgeSum6' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Scalar6 bytes 181
+'ArcCost.Endpoint.scalar6_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.scalar6' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Scalar6Base bytes 447
+'ArcCost.Endpoint.tail6_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.tail6_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.tail6_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.tail6_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.tail6_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Scalar6Gap bytes 180
+'ArcCost.Endpoint.widthGap6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.quadraticGap6' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Scalar6Square bytes 176
+'ArcCost.Endpoint.squareLoss6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.rawGap6' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE ScalarTiny6 bytes 364
+'ArcCost.Endpoint.ridge6_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.ridgeClip6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.ridgeExplicit6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.ridgeBound6' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Select bytes 160
+'ArcCost.selectorPaid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.packProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE SharpCount6 bytes 93
+'ArcCost.Endpoint.exactAtypical6' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE SharpInverse6 bytes 100
+'ArcCost.Endpoint.Physical.invertSharp6' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE SharpLocal6 bytes 181
+'ArcCost.Endpoint.sharpPressure6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.cubicArc6' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE SharpPrice6 bytes 184
+'ArcCost.Endpoint.optimizePrice6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.sourceSharp6' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE SharpScalar6 bytes 450
+'ArcCost.Endpoint.sharpSurplus6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.sharpSquare6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.sharpExp6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.sharpRaw6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.exactScalar6' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE SharpUpper6 bytes 370
+'ArcCost.Endpoint.U6.logCube6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.U6.windowPrices6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.U6.variableRate6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.exactUpper6' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE SharpWindow6 bytes 187
+'ArcCost.Endpoint.sharpWindow6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.Physical.precise6' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE TensorCount bytes 318
+'ArcCost.Endpoint.Physical.tensorSizes_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.Physical.uniformTensorCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.Physical.attainmentAndThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Theorem6 bytes 89
+'ArcCost.Endpoint.allCounts6' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE TinyLower6 bytes 94
+'ArcCost.Endpoint.dyadicPressure6' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE TinyParam6 bytes 262
+'ArcCost.Endpoint.tinyTrial6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.dyadic6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.penalty6' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE TinyPressure6 bytes 275
+'ArcCost.Endpoint.ridgeScale6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.ridgeProduct6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.pressureRidge6' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Transport bytes 87
+'ArcCost.transportConverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE U6 bytes 188
+'ArcCost.Endpoint.nearCriticalUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.criticalUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE U6Adaptive bytes 189
+'ArcCost.Endpoint.U6.adaptiveCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.U6.adaptiveSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE U6Boxes bytes 182
+'ArcCost.Endpoint.U6.meshCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.U6.coverSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE U6Est bytes 90
+'ArcCost.Endpoint.U6.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE U6Grid bytes 0
+MODULE U6Mesh bytes 94
+'ArcCost.Endpoint.U6.adaptiveMesh' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE U6Sharp bytes 190
+'ArcCost.Endpoint.adaptiveCriticalUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.sharpUpper6' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE U6Small bytes 89
+'ArcCost.Endpoint.tinyUpper6' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE UniformList bytes 165
+'CriticalLists.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalLists.tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE UniformTiny6 bytes 84
+'ArcCost.Endpoint.tiny6' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Upper bytes 82
+'ArcCost.restrictions' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE VectorCut bytes 159
+'ArcCost.testCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.planewitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Weighted bytes 78
+'ArcCost.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE WideCover bytes 96
+'ArcCost.Endpoint.Wide.stoppedCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE WideDefs bytes 0
+MODULE WideInverse bytes 393
+'ArcCost.Endpoint.Wide.invertWide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.Wide.invertWideBounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.Wide.invertWideSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.Wide.invertWideSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE WideMain bytes 563
+'ArcCost.Endpoint.Wide.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.Wide.tensorCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.Wide.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.Wide.boundedInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.Wide.logSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.Wide.operational' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE WideShell bytes 0
+MODULE WideTilt bytes 93
+'ArcCost.Endpoint.Wide.pointTilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE WideUpper bytes 96
+'ArcCost.Endpoint.Wide.shiftedUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE WideWindow bytes 468
+'ArcCost.Endpoint.Wide.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.Wide.squareWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.Wide.witnessLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.Wide.witnessDrop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcCost.Endpoint.Wide.sharpness' depends on axioms: [propext, Classical.choice, Quot.sound]
+MODULE Words bytes 75
+'ArcCost.words' depends on axioms: [propext, Classical.choice, Quot.sound]

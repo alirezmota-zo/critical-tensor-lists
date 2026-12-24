@@ -1,0 +1,5 @@
+repeated name ArcCost.Endpoint.MD.Refined.far.eq_1 in CritValid, first in CritAccept, same level parameters, type and value true
+repeated name ArcCost.Endpoint.MD.scale.eq_1 in CritValid, first in CritAccept, same level parameters, type and value true
+repeated name ArcCost.Endpoint.MD.Refined.cap.eq_1 in CritValid, first in CritAccept, same level parameters, type and value true
+repeated name ArcCost.Endpoint.MD.dev.eq_1 in UniformList, first in Certified, same level parameters, type and value true
+PASS 1946 stored entries, 1942 distinct local names
