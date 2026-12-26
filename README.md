@@ -1,6 +1,8 @@
 # Critical list sizes for exact tensor conversion on trees of squares
 
-Ali Reza Motavalli · 24 December 2026 · proposed version 2.0.0, unrefereed preprint
+**Revision of 26 December 2026.** The bibliography distinguishes the date on [J. Su’s manuscript](https://hexagonmath.org/pdf/2612.05443v1) from its [posting date](https://hexagonmath.org/2612.05443v1). The order of limits and the boundary assumptions are unchanged.
+
+Ali Reza Motavalli · 26 December 2026 · revision of version 2.0.0, unrefereed preprint
 
 **Manuscript:** [CriticalLists.pdf](manuscript/CriticalLists.pdf) ([TeX](manuscript/CriticalLists.tex)).
 
@@ -12,6 +14,10 @@ This revision expands the bounded-remainder range to every fixed cubic-window pr
 - [LeanSupplement](LeanSupplement/): 28 new Lean sources; source digests, strict compiler logs and native replay logs.
 - [Replay driver](replay-v2.py): proposed portable offline driver for a new extraction. Set six directory variables described in baseline-v1.0.0/Dependencies.md, then run python3 -I -B -u replay-v2.py. It invokes the original 145-source baseline build and checks the object table; then strictly compiles and replays all 28 additional modules. No claim of another full clean 173-source run: baseline previously freshly built, 28 new modules freshly rebuilt/replayed against matching pinned baseline dependencies. No dependencies bundled or installed.
 
-Text: CC BY 4.0. Lean proof sources and test/replay code: Apache 2.0, matching the original archive licenses. AI contributions are explicitly disclosed in the paper: Ali Reza Motavalli contributed to problem selection, critical interrogation of intermediate arguments and direction of solution strategies, and specified scope and verification criteria. OpenAI ChatGPT (Codex) assisted with mathematical development, formalization, computation and drafting; Google Gemini assisted with mathematical critique and refinement. This work is unrefereed; verification is not human peer review or historical priority certification.
+Text: CC BY 4.0. Lean proof sources and test/replay code: Apache 2.0, matching the original archive licenses. AI contributions are explicitly disclosed in the paper: The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies. The author also specified scope and verification criteria.
 
-Proposed release only. No Zenodo upload or repository change authorized by this package.
+**AI assistance.**  OpenAI ChatGPT (Codex) assisted with mathematical development, formalization, computation and drafting; Google Gemini assisted with mathematical critique and refinement. This work is unrefereed; verification is not human peer review.
+
+## Revision record
+
+OpenAI Codex assisted with the citation review, editing and typesetting of this revision. The [revision record](REVISION-2026-12-26.md) distinguishes these edits from the earlier proof checks. The original contribution disclosures remain in the manuscripts.
